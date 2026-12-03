@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한절</title>
+<meta name="description" content="하루에 말씀 한 절, 세 가지 관점, 그리고 내 한 줄.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#5492CC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="한절">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600&display=swap">
+<script>(function () { var H = new Date().getHours(); document.documentElement.setAttribute('data-time', H >= 4 && H < 11 ? 'am' : H >= 11 && H < 17 ? 'noon' : 'pm'); })();</script>
+<style>
+:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+[hidden] { display: none !important; }
+/* 레이아웃: 휴대폰에서는 화면 전체가 앱이고 하늘 배경이 화면 끝까지 깔린다. 넓은 화면에서는 같은 앱을 가운데 한 장으로 놓는다.
+   색은 시안 5(하루 세 번)의 것이다. 하늘은 시간대를 따라 아침(주황) · 점심(파랑) · 저녁(남보라)으로 바뀌고,
+   하늘 위의 글씨와 유리판은 그 시간대의 잉크색 하나만 쓴다. 시트처럼 하늘을 덮는 면은 밝은 회색 바탕에 흰 카드다. */
+:root {
+  --stage: #E6E6EA;
+  --bg: #F2F2F6;
+  --card: #FFFFFF;
+  --ink: #1A1A1E;
+  --ink-2: #55555E;
+  --ink-3: #6C6C76;
+  --line: #E3E3EA;
+  --mute: rgba(26, 26, 30, .12);
+  --am: #BD5226; --am-soft: #FBE9DE; --on-am: #FFFFFF;
+  --noon: #2473B5; --noon-soft: #E2EFFA; --on-noon: #FFFFFF;
+  --pm: #5750C4; --pm-soft: #EAE9FA; --on-pm: #FFFFFF;
+  /* 시간대별 하늘. 0은 맨 위(상태 막대 자리)라 흰 글씨도 검은 글씨도 읽히는 중간 밝기로 둔다. 1 → 3은 위에서 아래로. */
+  --am-0: #8090C4; --am-1: #C6D4EE; --am-2: #F7D3BF; --am-3: #F3A57C;
+  --am-ink: #33221B; --am-glass: rgba(255, 255, 255, .54); --am-glass-2: rgba(255, 255, 255, .38); --am-btn: #33221B; --am-btn-ink: #FFFFFF;
+  --am-hair: rgba(51, 34, 27, .16); --am-hair-2: rgba(51, 34, 27, .3);
+  --noon-0: #5492CC; --noon-1: #6FB3E8; --noon-2: #A9D4F3; --noon-3: #DCEEFA;
+  --noon-ink: #0E2B44; --noon-glass: rgba(255, 255, 255, .56); --noon-glass-2: rgba(255, 255, 255, .4); --noon-btn: #0E2B44; --noon-btn-ink: #FFFFFF;
+  --noon-hair: rgba(14, 43, 68, .16); --noon-hair-2: rgba(14, 43, 68, .3);
+  --pm-0: #14173A; --pm-1: #14173A; --pm-2: #2B2C63; --pm-3: #5E4E8E;
+  --pm-ink: #FFFFFF; --pm-glass: rgba(255, 255, 255, .14); --pm-glass-2: rgba(255, 255, 255, .13); --pm-btn: #FFFFFF; --pm-btn-ink: #1B1D49;
+  --pm-hair: rgba(255, 255, 255, .2); --pm-hair-2: rgba(255, 255, 255, .36);
+  /* 하늘 위에 찍는 세 가지 점. 밝은 하늘에는 짙은 색, 어두운 하늘에는 옅은 색. */
+  --d-am: #BD5226; --d-noon: #2473B5; --d-pm: #5750C4;
+  --n-am: #F2A27C; --n-noon: #7DBDF0; --n-pm: #ABA6F6;
+  --remote: rgba(22, 22, 26, .86); --remote-ink: rgba(255, 255, 255, .82); --remote-on: #FFFFFF; --remote-on-ink: #17171A; --remote-line: rgba(255, 255, 255, .18);
+  --scrim: rgba(0, 0, 0, .36);
+  --warn: #8A4B14;
+  --shadow: 0 1px 2px rgba(26, 26, 30, .05), 0 10px 24px -14px rgba(26, 26, 30, .18);
+  --lift: 0 30px 60px -30px rgba(0, 0, 0, .4);
+  --serif: "Noto Serif KR", "AppleMyungjo", "Nanum Myeongjo", "Batang", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  --gl: max(16px, env(safe-area-inset-left, 0px));
+  --gr: max(16px, env(safe-area-inset-right, 0px));
+  /* 상태 막대와 홈 막대 자리. 화면 전체를 덮는 면(시트)이 제 안쪽 여백을 잡을 때 쓴다. */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --stage: #050506; --bg: #0C0C0E; --card: #1C1C1F;
+    --ink: #F1F1F4; --ink-2: #A9A9B4; --ink-3: #8E8E99; --line: #2B2B30; --mute: rgba(241, 241, 244, .16);
+    --am: #F2A27C; --am-soft: #38241C; --on-am: #1D0F08;
+    --noon: #7DBDF0; --noon-soft: #162B3C; --on-noon: #06182A;
+    --pm: #ABA6F6; --pm-soft: #242346; --on-pm: #100F2B;
+    --am-0: #24284A; --am-1: #24284A; --am-2: #694557; --am-3: #B4694D;
+    --am-ink: #FFFFFF; --am-glass: rgba(18, 14, 22, .44); --am-glass-2: rgba(255, 255, 255, .16); --am-btn: #FFFFFF; --am-btn-ink: #3A211A;
+    --am-hair: rgba(255, 255, 255, .2); --am-hair-2: rgba(255, 255, 255, .36);
+    --noon-0: #143A5F; --noon-1: #143A5F; --noon-2: #27608F; --noon-3: #4881AE;
+    --noon-ink: #FFFFFF; --noon-glass: rgba(8, 20, 34, .44); --noon-glass-2: rgba(255, 255, 255, .17); --noon-btn: #FFFFFF; --noon-btn-ink: #0E2B44;
+    --noon-hair: rgba(255, 255, 255, .2); --noon-hair-2: rgba(255, 255, 255, .36);
+    --pm-0: #08091C; --pm-1: #08091C; --pm-2: #15163A; --pm-3: #322A59;
+    --pm-glass: rgba(255, 255, 255, .12); --pm-glass-2: rgba(255, 255, 255, .11);
+    --d-am: #F2A27C; --d-noon: #7DBDF0; --d-pm: #ABA6F6;
+    --remote: rgba(62, 62, 68, .86);
+    --warn: #E8B27A;
+    --shadow: 0 0 0 1px #2B2B30;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --stage: #050506; --bg: #0C0C0E; --card: #1C1C1F;
+  --ink: #F1F1F4; --ink-2: #A9A9B4; --ink-3: #8E8E99; --line: #2B2B30; --mute: rgba(241, 241, 244, .16);
+  --am: #F2A27C; --am-soft: #38241C; --on-am: #1D0F08;
+  --noon: #7DBDF0; --noon-soft: #162B3C; --on-noon: #06182A;
+  --pm: #ABA6F6; --pm-soft: #242346; --on-pm: #100F2B;
+  --am-0: #24284A; --am-1: #24284A; --am-2: #694557; --am-3: #B4694D;
+  --am-ink: #FFFFFF; --am-glass: rgba(18, 14, 22, .44); --am-glass-2: rgba(255, 255, 255, .16); --am-btn: #FFFFFF; --am-btn-ink: #3A211A;
+  --am-hair: rgba(255, 255, 255, .2); --am-hair-2: rgba(255, 255, 255, .36);
+  --noon-0: #143A5F; --noon-1: #143A5F; --noon-2: #27608F; --noon-3: #4881AE;
+  --noon-ink: #FFFFFF; --noon-glass: rgba(8, 20, 34, .44); --noon-glass-2: rgba(255, 255, 255, .17); --noon-btn: #FFFFFF; --noon-btn-ink: #0E2B44;
+  --noon-hair: rgba(255, 255, 255, .2); --noon-hair-2: rgba(255, 255, 255, .36);
+  --pm-0: #08091C; --pm-1: #08091C; --pm-2: #15163A; --pm-3: #322A59;
+  --pm-glass: rgba(255, 255, 255, .12); --pm-glass-2: rgba(255, 255, 255, .11);
+  --d-am: #F2A27C; --d-noon: #7DBDF0; --d-pm: #ABA6F6;
+  --remote: rgba(62, 62, 68, .86);
+  --warn: #E8B27A;
+  --shadow: 0 0 0 1px #2B2B30;
+  color-scheme: dark;
+}
+/* 지금 시간대의 색. 하늘 위 요소는 이 이름들만 쓴다. */
+:root, :root[data-time="am"] {
+  --sky-0: var(--am-0); --wp-ink: var(--am-ink); --glass: var(--am-glass); --glass-2: var(--am-glass-2);
+  --wp-btn: var(--am-btn); --wp-btn-ink: var(--am-btn-ink); --hair: var(--am-hair); --hair-2: var(--am-hair-2);
+  --now: var(--am); --now-soft: var(--am-soft); --on-now: var(--on-am);
+  --dot-am: var(--d-am); --dot-noon: var(--d-noon); --dot-pm: var(--d-pm);
+}
+:root[data-time="noon"] {
+  --sky-0: var(--noon-0); --wp-ink: var(--noon-ink); --glass: var(--noon-glass); --glass-2: var(--noon-glass-2);
+  --wp-btn: var(--noon-btn); --wp-btn-ink: var(--noon-btn-ink); --hair: var(--noon-hair); --hair-2: var(--noon-hair-2);
+  --now: var(--noon); --now-soft: var(--noon-soft); --on-now: var(--on-noon);
+}
+:root[data-time="pm"] {
+  --sky-0: var(--pm-0); --wp-ink: var(--pm-ink); --glass: var(--pm-glass); --glass-2: var(--pm-glass-2);
+  --wp-btn: var(--pm-btn); --wp-btn-ink: var(--pm-btn-ink); --hair: var(--pm-hair); --hair-2: var(--pm-hair-2);
+  --now: var(--pm); --now-soft: var(--pm-soft); --on-now: var(--on-pm);
+  --dot-am: var(--n-am); --dot-noon: var(--n-noon); --dot-pm: var(--n-pm);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { height: 100%; box-sizing: border-box; background-color: var(--sky-0); }
+body {
+  height: 100%; margin: 0; overflow: hidden; background-color: var(--sky-0); color: var(--wp-ink);
+  font-family: var(--sans); font-size: 16px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
+  word-break: keep-all; overflow-wrap: anywhere;
+  overscroll-behavior: none; touch-action: manipulation;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+button[disabled] { cursor: default; }
+textarea { font: inherit; color: inherit; }
+h1, h2, h3, p, ul, blockquote { margin: 0; padding: 0; }
+ul { list-style: none; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+/* 따옴표 뒤의 조사가 다음 줄로 혼자 떨어지지 않게 묶는다. */
+.nb { white-space: nowrap; }
+.ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── 화면과 하늘 ── */
+.stage { height: 100%; display: flex; justify-content: center; }
+.screen { position: relative; flex: 0 1 480px; min-width: 0; height: 100%; overflow: hidden; isolation: isolate; color: var(--wp-ink); }
+/* 휴대폰에서는 하늘이 상태 막대 뒤와 홈 막대 뒤까지 화면 전체를 덮는다. */
+.wall { position: fixed; inset: 0; z-index: 0; }
+.wp { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; }
+.wp-am { background: linear-gradient(180deg, var(--am-0) 0, var(--am-1) 140px, var(--am-2) 56%, var(--am-3) 100%); }
+.wp-noon { background: linear-gradient(180deg, var(--noon-0) 0, var(--noon-1) 140px, var(--noon-2) 52%, var(--noon-3) 100%); }
+.wp-pm { background: linear-gradient(180deg, var(--pm-0) 0, var(--pm-1) 140px, var(--pm-2) 55%, var(--pm-3) 100%); }
+:root:not([data-time]) .wp-am, :root[data-time="am"] .wp-am, :root[data-time="noon"] .wp-noon, :root[data-time="pm"] .wp-pm { opacity: 1; }
+.app { position: absolute; inset: 0; z-index: 1; }
+@media (min-width: 700px) and (min-height: 620px) {
+  html, body { background-color: var(--stage); }
+  .stage {
+    align-items: center; padding-block: 24px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .screen { flex-basis: 410px; max-height: 860px; border-radius: 36px; box-shadow: var(--lift); }
+  .wall { position: absolute; }
+}
+
+/* ── 하늘 위에서 함께 쓰는 것 ── */
+.eyebrow { font-size: 13px; line-height: 1.4; font-weight: 600; opacity: .84; }
+h1 { margin-top: 1px; font-size: 28px; line-height: 1.25; font-weight: 700; letter-spacing: -.03em; }
+.pill {
+  flex: none; min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--glass-2);
+  display: inline-flex; align-items: center; gap: 2px; font-size: 14px; font-weight: 700; letter-spacing: -.01em;
+  transition: transform .15s, opacity .15s;
+}
+.pill:active { transform: scale(.96); opacity: .8; }
+.pill .ic { width: 18px; height: 18px; stroke-width: 2.2; margin-right: -4px; }
+.icon-btn { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; transition: background .15s, transform .15s; }
+.icon-btn:active { background: var(--mute); transform: scale(.94); }
+.icon-btn .ic { width: 24px; height: 24px; }
+
+/* 홈 화면 추가 안내 (Safari에서 열었을 때만). 제목 아래 흐름 안에 놓아 아무것도 가리지 않는다. */
+.install {
+  flex: none; display: flex; align-items: flex-start; gap: 4px; padding: 14px 6px 14px 16px;
+  border-radius: 20px; background: var(--wp-btn); color: var(--wp-btn-ink);
+}
+.install-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.install-text b { font-size: 14.5px; line-height: 1.45; font-weight: 700; }
+.install-text p { font-size: 13px; line-height: 1.6; opacity: .88; text-wrap: pretty; }
+.install .icon-btn { margin: -8px 0 0 0; }
+.install .icon-btn:active { background: rgba(127, 127, 127, .3); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+
+/* ── 한절: 하늘 위에 유리 카드 여섯 장을 옆으로 넘긴다. '지난 한 줄'은 아래에서 올라오는 시트다. ── */
+.app { display: flex; flex-direction: column; }
+.top { flex: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 14px var(--gr) 10px var(--gl); -webkit-user-select: none; user-select: none; }
+.top-tx { min-width: 0; }
+.top .pill { margin-bottom: -2px; }
+.install { margin: 2px var(--gr) 6px var(--gl); }
+
+.deck {
+  flex: 1; min-height: 0; display: flex; gap: 10px;
+  padding: 6px 0 18px var(--gl);
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-left: var(--gl);
+  overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.deck::-webkit-scrollbar { display: none; }
+.deck::after { content: ""; flex: 0 0 calc(var(--gr) - 6px); }
+.card {
+  flex: 0 0 calc(100% - var(--gr) - 4px); min-width: 0;
+  scroll-snap-align: start; scroll-snap-stop: always;
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 22px 22px 20px; border-radius: 28px; background: var(--glass);
+  overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: none;
+}
+.card::-webkit-scrollbar { display: none; }
+.card-label { flex: none; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 700; -webkit-user-select: none; user-select: none; }
+.card-label small { font-size: 12px; font-weight: 600; opacity: .7; font-variant-numeric: tabular-nums; }
+.card-main { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+
+/* 말씀 카드 */
+.verse { font-family: var(--serif); }
+.v-lead { font-size: 25px; line-height: 1.62; font-weight: 600; letter-spacing: -.012em; text-wrap: balance; }
+.v-rest { margin-top: 20px; font-size: 16.5px; line-height: 1.9; opacity: .86; text-wrap: pretty; }
+.vn { font-family: var(--sans); font-size: 11px; font-weight: 700; opacity: .7; vertical-align: .7em; margin-right: 5px; line-height: 0; font-variant-numeric: tabular-nums; }
+.v-rest .vn { vertical-align: .5em; opacity: .8; }
+.ref { flex: none; display: flex; align-items: baseline; gap: 8px; font-size: 13px; }
+.ref b { font-size: 14px; font-weight: 700; }
+.ref span { opacity: .8; }
+
+/* 배경 · 관점 카드 */
+.pull { align-self: flex-start; padding: 10px 14px; border-radius: 14px; background: var(--glass-2); font-family: var(--serif); font-size: 17px; line-height: 1.5; font-weight: 500; }
+.card h2 { font-size: 23px; line-height: 1.4; font-weight: 700; letter-spacing: -.03em; text-wrap: balance; }
+.body { font-size: 16px; line-height: 1.75; text-wrap: pretty; }
+.gloss { margin-top: 4px; padding: 14px 16px; border-radius: 16px; background: var(--glass-2); font-size: 14.5px; line-height: 1.7; text-wrap: pretty; }
+.gloss b { font-weight: 700; margin-right: 7px; }
+.ask { flex: none; padding-top: 16px; border-top: 1px solid var(--hair); }
+.ask > span { display: block; margin-bottom: 4px; font-size: 12.5px; font-weight: 700; opacity: .76; }
+.ask p { font-size: 17px; line-height: 1.5; font-weight: 700; letter-spacing: -.02em; text-wrap: pretty; }
+
+/* 내 한 줄 카드 */
+.note-field {
+  display: block; width: 100%; min-height: 104px; padding: 14px 16px; resize: none;
+  border: 0; outline: 0; border-radius: 16px; background: var(--glass-2); box-shadow: inset 0 0 0 1px var(--hair);
+  font-family: var(--serif); font-size: 17px; line-height: 1.7;
+  -webkit-appearance: none; appearance: none;
+  transition: box-shadow .15s;
+}
+.note-field::placeholder { color: var(--wp-ink); opacity: .62; }
+.note-field:focus { box-shadow: inset 0 0 0 1.5px var(--wp-ink); }
+.starters { display: flex; flex-wrap: wrap; gap: 8px; }
+.starters button { min-height: 36px; padding: 0 14px; border-radius: 18px; background: var(--glass-2); font-size: 14px; font-weight: 600; transition: transform .15s; }
+.starters button:active { transform: scale(.96); }
+.hint { min-height: 20px; font-size: 13px; opacity: .86; }
+.primary {
+  flex: none; width: 100%; min-height: 52px; border-radius: 16px; background: var(--wp-btn); color: var(--wp-btn-ink);
+  font-size: 16px; font-weight: 700; transition: transform .15s, opacity .15s;
+}
+.primary:active { transform: scale(.98); opacity: .9; }
+.kept-chip { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; }
+.kept-chip .ic { width: 17px; height: 17px; stroke-width: 2.4; }
+.saved-line { font-family: var(--serif); font-size: 22px; line-height: 1.6; font-weight: 600; letter-spacing: -.012em; text-wrap: balance; }
+.saved-meta { font-size: 13px; opacity: .8; }
+.save-warn { padding: 10px 12px; border-radius: 12px; background: var(--card); color: var(--warn); font-size: 13px; line-height: 1.6; }
+.saved-next { flex: none; padding-top: 14px; border-top: 1px solid var(--hair); display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13.5px; line-height: 1.5; }
+.saved-next > span { opacity: .86; }
+
+/* 아래 내비게이션 */
+.foot { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gr) 10px var(--gl); }
+.nav-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--glass-2); transition: transform .15s, opacity .2s; }
+.nav-btn:active { transform: scale(.94); }
+.nav-btn[disabled] { opacity: .4; }
+.nav-btn .ic { width: 24px; height: 24px; stroke-width: 1.9; }
+.dots { display: flex; align-items: center; gap: 7px; }
+.dot { width: 6px; height: 6px; border-radius: 3px; background: var(--wp-ink); opacity: .28; transition: width .28s cubic-bezier(.3, .7, .3, 1), opacity .28s; }
+.dot.is-on { width: 20px; opacity: 1; }
+
+/* 지난 한 줄 시트: 하늘을 어둡게 덮고 올라오는 밝은 면 */
+.sheet { position: fixed; inset: 0; z-index: 40; visibility: hidden; transition: visibility 0s linear .44s; }
+.sheet.is-open { visibility: visible; transition-delay: 0s; }
+.scrim { position: absolute; inset: 0; background: var(--scrim); opacity: 0; transition: opacity .3s; }
+.sheet.is-open .scrim { opacity: 1; }
+.panel {
+  position: absolute; left: 0; right: 0; bottom: 0; top: calc(var(--sat) + 10px);
+  display: flex; flex-direction: column; border-radius: 28px 28px 0 0; background: var(--bg); color: var(--ink);
+  transform: translateY(100%); transition: transform .44s cubic-bezier(.22, .8, .24, 1);
+}
+.sheet.is-open .panel { transform: none; }
+.panel :focus-visible { outline-color: var(--now); }
+.panel-top { flex: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 20px calc(var(--gr) - 6px) 8px var(--gl); -webkit-user-select: none; user-select: none; }
+.panel-eyebrow { font-size: 13px; line-height: 1.4; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.panel-top h2 { margin-top: 1px; font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -.03em; }
+.panel-scroll {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain;
+  padding: 8px var(--gr) calc(var(--sab) + 28px) var(--gl);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.week { flex: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding: 16px 10px; border-radius: 22px; background: var(--card); box-shadow: var(--shadow); -webkit-user-select: none; user-select: none; }
+.day { display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 12px; font-weight: 500; color: var(--ink-3); }
+.day.is-today { color: var(--ink); font-weight: 700; }
+.day b { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 14.5px; font-weight: 600; color: var(--ink-3); box-shadow: inset 0 0 0 1.5px var(--mute); font-variant-numeric: tabular-nums; }
+.day.is-kept b { background: var(--now-soft); color: var(--now); box-shadow: none; }
+.day.is-today b { box-shadow: inset 0 0 0 1.5px var(--now); color: var(--now); }
+.day.is-today.is-kept b { background: var(--now); color: var(--on-now); box-shadow: none; }
+.empty { flex: none; padding: 18px 18px; border-radius: 22px; background: var(--card); box-shadow: var(--shadow); font-size: 15.5px; line-height: 1.7; color: var(--ink-2); text-wrap: pretty; }
+.entries { flex: none; display: flex; flex-direction: column; padding: 0 16px; border-radius: 22px; background: var(--card); box-shadow: var(--shadow); }
+.entry + .entry { border-top: 1px solid var(--line); }
+.entry-head { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; row-gap: 5px; width: 100%; padding: 16px 0; text-align: left; }
+.entry-line { grid-column: 1 / -1; font-family: var(--serif); font-size: 17px; line-height: 1.62; font-weight: 500; text-wrap: pretty; }
+.entry-meta { font-size: 13px; color: var(--ink-2); }
+.entry-head .ic { width: 18px; height: 18px; color: var(--ink-3); transition: transform .25s; }
+.entry-head[aria-expanded="true"] .ic { transform: rotate(180deg); }
+.entry-verse { margin-bottom: 16px; padding: 12px 14px; border-radius: 14px; background: var(--now-soft); font-family: var(--serif); font-size: 15px; line-height: 1.85; text-wrap: pretty; }
+.sample-note { flex: none; padding: 0 4px; font-size: 12.5px; line-height: 1.6; color: var(--ink-3); }
+@media (min-width: 700px) and (min-height: 620px) {
+  .sheet { position: absolute; }
+  .panel { top: 10px; }
+  .panel-scroll { padding-bottom: 28px; }
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="screen" id="screen">
+    <div class="wall" aria-hidden="true"><i class="wp wp-am"></i><i class="wp wp-noon"></i><i class="wp wp-pm"></i></div>
+
+    <main class="app" id="app">
+      <header class="top">
+        <div class="top-tx">
+          <p class="eyebrow" id="today-date"></p>
+          <h1>오늘의 한 절</h1>
+        </div>
+        <button class="pill" id="open-archive" type="button">지난 한 줄</button>
+      </header>
+    <div class="install" id="install" role="status" hidden>
+      <div class="install-text">
+        <b>홈 화면에 추가하면 앱처럼 열려요</b>
+        <p>Safari에서 공유 버튼을 누르고 <span class="nb">‘홈 화면에 추가’를</span> 고르세요. 공유 버튼이 안 보이면 주소창 옆 <span class="nb">⋯ 안에</span> 있어요.</p>
+      </div>
+      <button class="icon-btn" id="install-close" type="button" aria-label="안내 닫기">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+      </button>
+    </div>
+
+
+      <div class="deck" id="deck" tabindex="0" aria-label="오늘의 카드. 옆으로 넘겨 보세요.">
+        <article class="card" aria-label="오늘의 말씀">
+          <div class="card-label"><span>오늘의 말씀</span><small>1 / 6</small></div>
+          <div class="card-main">
+            <blockquote class="verse">
+              <p class="v-lead"><span class="vn">28</span>수고하고 무거운 짐진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라</p>
+              <p class="v-rest"><span class="vn">29</span>나는 마음이 온유하고 겸손하니 나의 멍에를 메고 내게 배우라 그러면 너희 마음이 쉼을 얻으리니 <span class="vn">30</span>이는 내 멍에는 쉽고 내 짐은 가벼움이라 하시니라</p>
+            </blockquote>
+          </div>
+          <p class="ref"><b>마태복음 11:28–30</b><span>개역한글</span></p>
+        </article>
+
+        <article class="card" aria-label="배경">
+          <div class="card-label"><span>배경</span><small>2 / 6</small></div>
+          <div class="card-main">
+            <h2>누구에게 하신 말씀일까</h2>
+            <p class="body">예수께서 갈릴리의 여러 마을에서 가르치실 때 하신 말씀이에요. 듣던 사람들은 고된 생계에 더해, 지켜야 할 수많은 종교 규정까지 짊어지고 있었다고 해요.</p>
+            <p class="gloss"><b>멍에</b>두 마리 소가 나란히 밭을 갈도록 목에 얹는 나무 틀. 당시에는 율법의 가르침을 따르는 일을 <span class="nb">‘멍에를 멘다’고</span> 말하기도 했어요.</p>
+          </div>
+        </article>
+
+        <article class="card" aria-label="관점 하나">
+          <div class="card-label"><span>이렇게 볼 수도 있어요 · 하나</span><small>3 / 6</small></div>
+          <div class="card-main">
+            <p class="pull">“다 내게로 오라”</p>
+            <h2>조건 없는 초대로 읽기</h2>
+            <p class="body">잘 해낸 사람이 아니라 수고하고 짐 진 사람을 부르세요. 쉼은 내가 애써 만들어 내는 것이 아니라 가서 받는 것이라고 말씀하시는 듯해요.</p>
+          </div>
+          <div class="ask"><span>생각해 볼 질문</span><p>나는 쉼을 <span class="nb">‘얻어 내야 하는 것’으로</span> 여기고 있진 않나요?</p></div>
+        </article>
+
+        <article class="card" aria-label="관점 둘">
+          <div class="card-label"><span>이렇게 볼 수도 있어요 · 둘</span><small>4 / 6</small></div>
+          <div class="card-main">
+            <p class="pull">“나의 멍에를 메고”</p>
+            <h2>함께 메는 멍에로 읽기</h2>
+            <p class="body">쉬게 해 주신다면서 멍에를 메라고 하세요. 멍에는 혼자 메는 도구가 아니라 둘이 나란히 메는 것이지요. 쉼은 아무 짐도 없는 상태가 아니라, 함께 메는 분이 계신 상태일 수 있어요.</p>
+          </div>
+          <div class="ask"><span>생각해 볼 질문</span><p>지금 혼자 끌고 있다고 느끼는 일은 무엇인가요?</p></div>
+        </article>
+
+        <article class="card" aria-label="관점 셋">
+          <div class="card-label"><span>이렇게 볼 수도 있어요 · 셋</span><small>5 / 6</small></div>
+          <div class="card-main">
+            <p class="pull">“내게 배우라”</p>
+            <h2>배워 가는 쉼으로 읽기</h2>
+            <p class="body">쉼은 한 번에 주어지는 선물이면서, 온유하고 겸손하신 분 곁에서 조금씩 익혀 가는 삶의 방식이기도 해요. 오늘 다 알지 못해도 괜찮다는 뜻으로 읽을 수도 있어요.</p>
+          </div>
+          <div class="ask"><span>생각해 볼 질문</span><p>오늘 하루, 그 온유함을 닮아 볼 한 장면이 있다면 어디일까요?</p></div>
+        </article>
+
+        <article class="card" id="note-card" aria-label="내 한 줄">
+          <div class="card-label"><span>내 한 줄</span><small>6 / 6</small></div>
+          <div class="card-main" id="note-edit">
+            <h2>오늘 이 말씀을<br>한 줄로 남긴다면?</h2>
+            <textarea class="note-field" id="note-field" maxlength="80" rows="3" enterkeyhint="done" autocomplete="off" placeholder="예) 쉼은 내가 만드는 게 아니라 받는 것" aria-label="오늘의 한 줄"></textarea>
+            <div class="starters" id="starters" aria-label="문장 시작 도우미">
+              <button type="button" data-start="나는 요즘 ">나는 요즘 …</button>
+              <button type="button" data-start="쉼이란 ">쉼이란 …</button>
+              <button type="button" data-start="오늘은 ">오늘은 …</button>
+            </div>
+            <p class="hint" id="note-hint" role="status"></p>
+          </div>
+          <button class="primary" id="note-save" type="button">남기기</button>
+
+          <div class="card-main" id="note-done" hidden>
+            <p class="kept-chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-9.4"/></svg>오늘의 한 줄을 남겼어요</p>
+            <p class="saved-line" id="saved-line"></p>
+            <p class="saved-meta" id="saved-meta"></p>
+            <p class="save-warn" id="save-warn" role="alert" hidden>이 기기에 저장하지 못했어요. 화면을 닫으면 이 한 줄이 사라질 수 있어요.</p>
+          </div>
+          <div class="saved-next" id="note-next" hidden>
+            <span><span class="nb">‘지난 한 줄’에</span> 날짜별로 모여요.</span>
+            <button class="pill" id="note-redo" type="button">고치기</button>
+          </div>
+        </article>
+      </div>
+
+      <footer class="foot">
+        <button class="nav-btn" id="prev" type="button" aria-label="이전 카드" disabled>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>
+        </button>
+        <div class="dots" id="dots" aria-hidden="true">
+          <i class="dot is-on"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i>
+        </div>
+        <button class="nav-btn" id="next" type="button" aria-label="다음 카드">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>
+        </button>
+      </footer>
+    </main>
+
+    <section class="sheet" id="archive" aria-hidden="true">
+      <div class="scrim" id="archive-scrim"></div>
+      <div class="panel" role="dialog" aria-modal="true" aria-labelledby="archive-h">
+        <header class="panel-top">
+          <div>
+            <p class="panel-eyebrow" id="archive-count">최근 7일</p>
+            <h2 id="archive-h">지난 한 줄</h2>
+          </div>
+          <button class="icon-btn" id="close-archive" type="button" aria-label="닫기">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+          </button>
+        </header>
+        <div class="panel-scroll">
+          <div class="week" id="week"></div>
+          <p class="empty" id="empty" hidden>아직 남긴 한 줄이 없어요. 오늘 카드의 마지막 장에서 첫 한 줄을 남겨 보세요.</p>
+          <ul class="entries" id="entries"></ul>
+          <p class="sample-note">남긴 한 줄은 이 기기에만 저장돼요. 홈 화면에서 앱을 지우면 함께 지워집니다.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var root = document.documentElement;
+  var NS = 'http://www.w3.org/2000/svg';
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function h(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  var ICON = {
+    rise: 'M3 18.5h18M6.5 18.5a5.5 5.5 0 0 1 11 0M12 6v2.5M4.8 10.3l1.8 1.8M19.2 10.3l-1.8 1.8',
+    sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4',
+    moon: 'M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z',
+    check: 'M5.5 12.5l4.2 4.2 8.8-9.4',
+    chev: 'M6.5 9.5l5.5 5.5 5.5-5.5',
+    next: 'M9.5 6.5l5.5 5.5-5.5 5.5'
+  };
+  function icon(name, cls) {
+    var s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.setAttribute('class', 'ic' + (cls ? ' ' + cls : ''));
+    var p = document.createElementNS(NS, 'path'); p.setAttribute('d', ICON[name]); s.appendChild(p); return s;
+  }
+
+  /* 날짜와 시간대. 하루는 새벽 4시에 넘어간다. 자정을 넘겨 남긴 기록도 잠들기 전 그날의 것으로 두려는 것이다. */
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  var DAY_STARTS = 4;
+  var today, todayKey;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function dayOf(t) { var d = new Date(t.getTime()); d.setHours(d.getHours() - DAY_STARTS); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function keyOf(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function md(d) { return (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }
+  function full(d) { return md(d) + ' ' + WD[d.getDay()] + '요일'; }
+  function daysAgo(n) { return new Date(today.getFullYear(), today.getMonth(), today.getDate() - n); }
+  function keyDate(k) { var p = k.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function when(k) {
+    if (k === todayKey) return '오늘';
+    if (k === keyOf(daysAgo(1))) return '어제';
+    var d = keyDate(k);
+    return (d.getFullYear() !== today.getFullYear() ? d.getFullYear() + '년 ' : '') + md(d);
+  }
+  function isDayKey(k) { return /^\d{4}-\d{2}-\d{2}$/.test(k); }
+  /* 아침은 오전 4시부터, 점심은 오전 11시부터, 저녁은 오후 5시부터. */
+  function slotOf(t) { var H = t.getHours(); return H >= 4 && H < 11 ? 'am' : H >= 11 && H < 17 ? 'noon' : 'pm'; }
+  var forced = null;
+  function nowSlot() { return forced || slotOf(new Date()); }
+
+  /* 하늘을 시간대에 맞춘다. */
+  var themeMeta = $('meta[name="theme-color"]');
+  function paintSky(slot) {
+    if (root.getAttribute('data-time') !== slot) root.setAttribute('data-time', slot);
+    syncTheme();
+  }
+  function syncTheme() {
+    if (!themeMeta) return;
+    try { var c = getComputedStyle(root).getPropertyValue('--sky-0').trim(); if (c) themeMeta.setAttribute('content', c); } catch (e) {}
+  }
+  if (window.matchMedia) {
+    var scheme = window.matchMedia('(prefers-color-scheme: dark)');
+    var onScheme = function () { setTimeout(syncTheme, 0); };
+    if (scheme.addEventListener) scheme.addEventListener('change', onScheme); else if (scheme.addListener) scheme.addListener(onScheme);
+  }
+
+  /* 저장: 기록은 이 기기에만 둔다. */
+  function loadStore(key, ok) {
+    try { var d = JSON.parse(localStorage.getItem(key)); if (d && typeof d === 'object' && ok(d)) return d; } catch (e) {}
+    return null;
+  }
+  function saveStore(key, d) {
+    try { localStorage.setItem(key, JSON.stringify(d)); return true; } catch (e) { return false; }
+  }
+  /* 한 줄 입력란: 줄바꿈 대신 자판을 내리고, 자판이 내려간 뒤 화면이 밀린 채 남지 않게 한다. */
+  var afterTyping = function () {};
+  function oneLine(field) {
+    field.addEventListener('beforeinput', function (e) {
+      if (e.inputType === 'insertLineBreak' || e.inputType === 'insertParagraph') { e.preventDefault(); field.blur(); }
+    });
+    field.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); field.blur(); }
+    });
+    field.addEventListener('blur', function () {
+      setTimeout(function () { try { window.scrollTo(0, 0); } catch (e) {} }, 80);
+      afterTyping();
+    });
+  }
+  function clean(v) { return String(v || '').replace(/\s+/g, ' ').trim(); }
+
+  /* 홈 화면 앱: 한 번 연 뒤에는 인터넷 없이도 열리게 준비한다. */
+  var FONT_CACHE = 'hanjeol-fonts-v1';
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+  /* 처음 연 화면에서 받은 글꼴은 서비스 워커를 거치지 않으므로 여기서 따로 담아 둔다. */
+  function warmFonts() {
+    if (!('caches' in window) || !window.performance || !performance.getEntriesByType) return;
+    var urls = performance.getEntriesByType('resource').map(function (e) { return e.name; })
+      .filter(function (u) { return /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(u); });
+    if (!urls.length) return;
+    caches.open(FONT_CACHE).then(function (c) {
+      urls.forEach(function (u) {
+        c.match(u, { ignoreVary: true }).then(function (hit) { if (!hit) return c.add(u); }).catch(function () {});
+      });
+    }).catch(function () {});
+  }
+  window.addEventListener('load', function () { setTimeout(warmFonts, 1200); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(warmFonts, 400); });
+  /* 글자를 적으면 새 글꼴 조각을 받기도 하므로, 적고 난 뒤에도 한 번 더 담는다. */
+  afterTyping = function () { setTimeout(warmFonts, 600); };
+  if (navigator.storage && navigator.storage.persist) { try { navigator.storage.persist().catch(function () {}); } catch (e) {} }
+
+  /* Safari에서 열었을 때만 홈 화면 추가 방법을 알려 준다. */
+  var HINT_KEY = 'hanjeol-install-hint';
+  var standalone = navigator.standalone === true || !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  var iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var hintSeen = false;
+  try { hintSeen = localStorage.getItem(HINT_KEY) === '1'; } catch (e) {}
+  if (iOS && !standalone && !hintSeen) {
+    var install = $('#install');
+    install.hidden = false;
+    $('#install-close').addEventListener('click', function () {
+      install.hidden = true;
+      try { localStorage.setItem(HINT_KEY, '1'); } catch (e) {}
+    });
+  }
+
+  /* ── 한절 ── */
+  var KEY = 'hanjeol-v1';
+  /* 오늘의 말씀. 아직은 시안의 한 절 그대로다. */
+  var TODAY = {
+    ref: '마태복음 11:28–30',
+    text: '수고하고 무거운 짐진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라 나는 마음이 온유하고 겸손하니 나의 멍에를 메고 내게 배우라 그러면 너희 마음이 쉼을 얻으리니 이는 내 멍에는 쉽고 내 짐은 가벼움이라 하시니라'
+  };
+  /* 날짜별 한 줄: { v: 1, lines: { 'YYYY-MM-DD': { line, ref, text, at } } } */
+  var data = loadStore(KEY, function (d) { return d.lines && typeof d.lines === 'object'; }) || { v: 1, lines: {} };
+  var saveFailed = false;
+  var slot = null;
+  function lineOf(k) { var e = data.lines[k]; return e && typeof e.line === 'string' ? e.line : ''; }
+  function startDay() {
+    today = dayOf(new Date());
+    todayKey = keyOf(today);
+    $('#today-date').textContent = full(today);
+  }
+
+  /* 카드 덱 */
+  var deck = $('#deck');
+  var cards = $$('.card', deck);
+  var dots = $$('.dot', $('#dots'));
+  var prev = $('#prev'), next = $('#next');
+  var idx = 0;
+  function step() { return cards[1].offsetLeft - cards[0].offsetLeft; }
+  function paint() {
+    dots.forEach(function (d, i) { d.classList.toggle('is-on', i === idx); });
+    prev.disabled = idx === 0;
+    next.disabled = idx === cards.length - 1;
+  }
+  function go(i, instant) {
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    deck.scrollTo({ left: i * step(), behavior: instant || reduce ? 'auto' : 'smooth' });
+  }
+  deck.addEventListener('scroll', function () {
+    var s = step();
+    if (!s) return;
+    var i = Math.max(0, Math.min(cards.length - 1, Math.round(deck.scrollLeft / s)));
+    if (i !== idx) { idx = i; paint(); }
+  }, { passive: true });
+  prev.addEventListener('click', function () { go(idx - 1); });
+  next.addEventListener('click', function () { go(idx + 1); });
+  window.addEventListener('resize', function () { go(idx, true); });
+  document.addEventListener('keydown', function (e) {
+    if (e.target && /^(TEXTAREA|INPUT)$/.test(e.target.tagName)) return;
+    if (archive.classList.contains('is-open')) { if (e.key === 'Escape') closeArchive(); return; }
+    if (e.key === 'ArrowRight') go(idx + 1);
+    if (e.key === 'ArrowLeft') go(idx - 1);
+  });
+
+  /* 내 한 줄 */
+  var field = $('#note-field'), hint = $('#note-hint');
+  var editing = false;
+  function showNote() {
+    var line = lineOf(todayKey);
+    var done = !!line && !editing;
+    $('#note-edit').hidden = done;
+    $('#note-save').hidden = done;
+    $('#note-done').hidden = !done;
+    $('#note-next').hidden = !done;
+    if (done) {
+      $('#saved-line').textContent = '“' + line + '”';
+      $('#saved-meta').textContent = md(today) + ' · ' + TODAY.ref;
+      $('#save-warn').hidden = !saveFailed;
+    }
+  }
+  $$('#starters button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      field.value = b.getAttribute('data-start');
+      hint.textContent = '';
+      field.focus();
+      try { field.setSelectionRange(field.value.length, field.value.length); } catch (e) {}
+    });
+  });
+  field.addEventListener('input', function () { hint.textContent = ''; });
+  oneLine(field);
+  $('#note-save').addEventListener('click', function () {
+    var v = clean(field.value);
+    if (!v) { hint.textContent = '한 줄을 적어 주세요. 짧아도 괜찮아요.'; field.focus(); return; }
+    data.lines[todayKey] = { line: v, ref: TODAY.ref, text: TODAY.text, at: Date.now() };
+    saveFailed = !saveStore(KEY, data);
+    editing = false;
+    showNote(); renderArchive();
+  });
+  $('#note-redo').addEventListener('click', function () {
+    editing = true;
+    field.value = lineOf(todayKey);
+    hint.textContent = '';
+    showNote();
+    field.focus();
+    try { field.setSelectionRange(field.value.length, field.value.length); } catch (e) {}
+  });
+
+  /* 지난 한 줄 */
+  var archive = $('#archive'), app = $('#app');
+  function renderArchive() {
+    var week = $('#week'); week.textContent = '';
+    var keptWeek = 0;
+    for (var n = 6; n >= 0; n--) {
+      var d = daysAgo(n), kept = !!lineOf(keyOf(d));
+      if (kept) keptWeek++;
+      var cell = h('div', 'day' + (kept ? ' is-kept' : '') + (n === 0 ? ' is-today' : ''));
+      cell.appendChild(h('span', '', n === 0 ? '오늘' : WD[d.getDay()]));
+      cell.appendChild(h('b', '', String(d.getDate())));
+      week.appendChild(cell);
+    }
+    $('#archive-count').textContent = '최근 7일 중 ' + keptWeek + '일';
+    var keys = Object.keys(data.lines).filter(function (k) { return isDayKey(k) && lineOf(k); }).sort().reverse();
+    var list = $('#entries'); list.textContent = '';
+    $('#empty').hidden = keys.length > 0;
+    list.hidden = keys.length === 0;
+    keys.forEach(function (k) {
+      var p = data.lines[k];
+      var li = h('li', 'entry');
+      var head = h('button', 'entry-head'); head.type = 'button'; head.setAttribute('aria-expanded', 'false');
+      head.appendChild(h('span', 'entry-line', p.line));
+      head.appendChild(h('span', 'entry-meta', (p.ref || TODAY.ref) + ' · ' + when(k)));
+      head.appendChild(icon('chev'));
+      var verse = h('p', 'entry-verse', p.text || TODAY.text); verse.hidden = true;
+      head.addEventListener('click', function () {
+        var open = head.getAttribute('aria-expanded') === 'true';
+        head.setAttribute('aria-expanded', String(!open)); verse.hidden = open;
+      });
+      li.appendChild(head); li.appendChild(verse); list.appendChild(li);
+    });
+  }
+  function openArchive() {
+    archive.classList.add('is-open'); archive.setAttribute('aria-hidden', 'false');
+    try { app.inert = true; } catch (e) {}
+    $('#close-archive').focus({ preventScroll: true });
+  }
+  function closeArchive() {
+    archive.classList.remove('is-open'); archive.setAttribute('aria-hidden', 'true');
+    try { app.inert = false; } catch (e) {}
+    $('#open-archive').focus({ preventScroll: true });
+  }
+  $('#open-archive').addEventListener('click', openArchive);
+  $('#close-archive').addEventListener('click', closeArchive);
+  $('#archive-scrim').addEventListener('click', closeArchive);
+
+  /* 시간이 흐르면 하늘을 바꾸고, 앱을 켜 둔 채 하루가 넘어가면 새 하루로 넘긴다. */
+  function onClock() {
+    var s = nowSlot();
+    if (s !== slot) { slot = s; paintSky(s); }
+    if (keyOf(dayOf(new Date())) === todayKey) return;
+    startDay();
+    editing = false; saveFailed = false;
+    field.value = ''; hint.textContent = '';
+    showNote(); renderArchive(); go(0, true);
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) onClock(); });
+  window.addEventListener('pageshow', onClock);
+  window.addEventListener('focus', onClock);
+  setInterval(onClock, 30000);
+
+  startDay(); slot = nowSlot(); paintSky(slot); showNote(); renderArchive(); paint();
+
+  /* '지난 한 줄'에서 펼쳐 보는 말씀의 글꼴도 미리 받아 두어, 인터넷이 없을 때에도 같은 글씨로 보이게 한다. */
+  if (document.fonts && document.fonts.load) {
+    try { document.fonts.load('400 15px "Noto Serif KR"', TODAY.text); } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>

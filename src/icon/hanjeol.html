@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&display=block">
+<style>
+  html, body { margin: 0; background: #2B2C63; }
+  /* 1024 기준. 저녁 하늘 위에 글자 두 자를 도장처럼 위아래로 쌓는다. */
+  .icon {
+    width: 1024px; height: 1024px; position: relative; overflow: hidden;
+    background: linear-gradient(180deg, #171A45 0%, #2F3070 52%, #6C5AA6 100%);
+  }
+  .glyphs {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: "Noto Serif KR", serif; font-weight: 600; color: #FFFFFF;
+    font-size: calc(372px * var(--k, 1)); line-height: 1.06; letter-spacing: 0;
+    transform: translateY(calc(-10px * var(--k, 1)));
+  }
+  .glyphs span { display: block; }
+  .maskable .glyphs { --k: .8; }
+</style>
+</head>
+<body>
+<div class="icon" id="icon"><div class="glyphs"><span>한</span><span>절</span></div></div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<div class="stage">
+  <div class="screen" id="screen">
+    <div class="wall" aria-hidden="true"><i class="wp wp-am"></i><i class="wp wp-noon"></i><i class="wp wp-pm"></i></div>
+
+    <main class="app" id="app">
+      <header class="top">
+        <div class="top-tx">
+          <p class="eyebrow" id="today-date"></p>
+          <h1>오늘의 한 절</h1>
+        </div>
+        <button class="pill" id="open-archive" type="button">지난 한 줄</button>
+      </header>
+<!--INSTALL-->
+
+      <div class="deck" id="deck" tabindex="0" aria-label="오늘의 카드. 옆으로 넘겨 보세요.">
+        <article class="card" aria-label="오늘의 말씀">
+          <div class="card-label"><span>오늘의 말씀</span><small>1 / 6</small></div>
+          <div class="card-main">
+            <blockquote class="verse">
+              <p class="v-lead"><span class="vn">28</span>수고하고 무거운 짐진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라</p>
+              <p class="v-rest"><span class="vn">29</span>나는 마음이 온유하고 겸손하니 나의 멍에를 메고 내게 배우라 그러면 너희 마음이 쉼을 얻으리니 <span class="vn">30</span>이는 내 멍에는 쉽고 내 짐은 가벼움이라 하시니라</p>
+            </blockquote>
+          </div>
+          <p class="ref"><b>마태복음 11:28–30</b><span>개역한글</span></p>
+        </article>
+
+        <article class="card" aria-label="배경">
+          <div class="card-label"><span>배경</span><small>2 / 6</small></div>
+          <div class="card-main">
+            <h2>누구에게 하신 말씀일까</h2>
+            <p class="body">예수께서 갈릴리의 여러 마을에서 가르치실 때 하신 말씀이에요. 듣던 사람들은 고된 생계에 더해, 지켜야 할 수많은 종교 규정까지 짊어지고 있었다고 해요.</p>
+            <p class="gloss"><b>멍에</b>두 마리 소가 나란히 밭을 갈도록 목에 얹는 나무 틀. 당시에는 율법의 가르침을 따르는 일을 <span class="nb">‘멍에를 멘다’고</span> 말하기도 했어요.</p>
+          </div>
+        </article>
+
+        <article class="card" aria-label="관점 하나">
+          <div class="card-label"><span>이렇게 볼 수도 있어요 · 하나</span><small>3 / 6</small></div>
+          <div class="card-main">
+            <p class="pull">“다 내게로 오라”</p>
+            <h2>조건 없는 초대로 읽기</h2>
+            <p class="body">잘 해낸 사람이 아니라 수고하고 짐 진 사람을 부르세요. 쉼은 내가 애써 만들어 내는 것이 아니라 가서 받는 것이라고 말씀하시는 듯해요.</p>
+          </div>
+          <div class="ask"><span>생각해 볼 질문</span><p>나는 쉼을 <span class="nb">‘얻어 내야 하는 것’으로</span> 여기고 있진 않나요?</p></div>
+        </article>
+
+        <article class="card" aria-label="관점 둘">
+          <div class="card-label"><span>이렇게 볼 수도 있어요 · 둘</span><small>4 / 6</small></div>
+          <div class="card-main">
+            <p class="pull">“나의 멍에를 메고”</p>
+            <h2>함께 메는 멍에로 읽기</h2>
+            <p class="body">쉬게 해 주신다면서 멍에를 메라고 하세요. 멍에는 혼자 메는 도구가 아니라 둘이 나란히 메는 것이지요. 쉼은 아무 짐도 없는 상태가 아니라, 함께 메는 분이 계신 상태일 수 있어요.</p>
+          </div>
+          <div class="ask"><span>생각해 볼 질문</span><p>지금 혼자 끌고 있다고 느끼는 일은 무엇인가요?</p></div>
+        </article>
+
+        <article class="card" aria-label="관점 셋">
+          <div class="card-label"><span>이렇게 볼 수도 있어요 · 셋</span><small>5 / 6</small></div>
+          <div class="card-main">
+            <p class="pull">“내게 배우라”</p>
+            <h2>배워 가는 쉼으로 읽기</h2>
+            <p class="body">쉼은 한 번에 주어지는 선물이면서, 온유하고 겸손하신 분 곁에서 조금씩 익혀 가는 삶의 방식이기도 해요. 오늘 다 알지 못해도 괜찮다는 뜻으로 읽을 수도 있어요.</p>
+          </div>
+          <div class="ask"><span>생각해 볼 질문</span><p>오늘 하루, 그 온유함을 닮아 볼 한 장면이 있다면 어디일까요?</p></div>
+        </article>
+
+        <article class="card" id="note-card" aria-label="내 한 줄">
+          <div class="card-label"><span>내 한 줄</span><small>6 / 6</small></div>
+          <div class="card-main" id="note-edit">
+            <h2>오늘 이 말씀을<br>한 줄로 남긴다면?</h2>
+            <textarea class="note-field" id="note-field" maxlength="80" rows="3" enterkeyhint="done" autocomplete="off" placeholder="예) 쉼은 내가 만드는 게 아니라 받는 것" aria-label="오늘의 한 줄"></textarea>
+            <div class="starters" id="starters" aria-label="문장 시작 도우미">
+              <button type="button" data-start="나는 요즘 ">나는 요즘 …</button>
+              <button type="button" data-start="쉼이란 ">쉼이란 …</button>
+              <button type="button" data-start="오늘은 ">오늘은 …</button>
+            </div>
+            <p class="hint" id="note-hint" role="status"></p>
+          </div>
+          <button class="primary" id="note-save" type="button">남기기</button>
+
+          <div class="card-main" id="note-done" hidden>
+            <p class="kept-chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-9.4"/></svg>오늘의 한 줄을 남겼어요</p>
+            <p class="saved-line" id="saved-line"></p>
+            <p class="saved-meta" id="saved-meta"></p>
+            <p class="save-warn" id="save-warn" role="alert" hidden>이 기기에 저장하지 못했어요. 화면을 닫으면 이 한 줄이 사라질 수 있어요.</p>
+          </div>
+          <div class="saved-next" id="note-next" hidden>
+            <span><span class="nb">‘지난 한 줄’에</span> 날짜별로 모여요.</span>
+            <button class="pill" id="note-redo" type="button">고치기</button>
+          </div>
+        </article>
+      </div>
+
+      <footer class="foot">
+        <button class="nav-btn" id="prev" type="button" aria-label="이전 카드" disabled>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>
+        </button>
+        <div class="dots" id="dots" aria-hidden="true">
+          <i class="dot is-on"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i>
+        </div>
+        <button class="nav-btn" id="next" type="button" aria-label="다음 카드">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>
+        </button>
+      </footer>
+<!--REMOTE-->
+    </main>
+
+    <section class="sheet" id="archive" aria-hidden="true">
+      <div class="scrim" id="archive-scrim"></div>
+      <div class="panel" role="dialog" aria-modal="true" aria-labelledby="archive-h">
+        <header class="panel-top">
+          <div>
+            <p class="panel-eyebrow" id="archive-count">최근 7일</p>
+            <h2 id="archive-h">지난 한 줄</h2>
+          </div>
+          <button class="icon-btn" id="close-archive" type="button" aria-label="닫기">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+          </button>
+        </header>
+        <div class="panel-scroll">
+          <div class="week" id="week"></div>
+          <p class="empty" id="empty" hidden>아직 남긴 한 줄이 없어요. 오늘 카드의 마지막 장에서 첫 한 줄을 남겨 보세요.</p>
+          <ul class="entries" id="entries"></ul>
+          <!--PWA--><p class="sample-note">남긴 한 줄은 이 기기에만 저장돼요. 홈 화면에서 앱을 지우면 함께 지워집니다.</p><!--/PWA-->
+          <!--ART--><p class="sample-note">남긴 한 줄은 이 기기에만 저장돼요.</p><!--/ART-->
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

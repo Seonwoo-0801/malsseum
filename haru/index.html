@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>하루 세 번</title>
+<meta name="description" content="같은 말씀을 하루 세 번. 아침에는 읽고, 점심에는 멈추고, 저녁에는 돌아봅니다.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#5492CC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="하루 세 번">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600&display=swap">
+<script>(function () { var H = new Date().getHours(); document.documentElement.setAttribute('data-time', H >= 4 && H < 11 ? 'am' : H >= 11 && H < 17 ? 'noon' : 'pm'); })();</script>
+<style>
+:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+[hidden] { display: none !important; }
+/* 레이아웃: 휴대폰에서는 화면 전체가 앱이고 하늘 배경이 화면 끝까지 깔린다. 넓은 화면에서는 같은 앱을 가운데 한 장으로 놓는다.
+   색은 시안 5(하루 세 번)의 것이다. 하늘은 시간대를 따라 아침(주황) · 점심(파랑) · 저녁(남보라)으로 바뀌고,
+   하늘 위의 글씨와 유리판은 그 시간대의 잉크색 하나만 쓴다. 시트처럼 하늘을 덮는 면은 밝은 회색 바탕에 흰 카드다. */
+:root {
+  --stage: #E6E6EA;
+  --bg: #F2F2F6;
+  --card: #FFFFFF;
+  --ink: #1A1A1E;
+  --ink-2: #55555E;
+  --ink-3: #6C6C76;
+  --line: #E3E3EA;
+  --mute: rgba(26, 26, 30, .12);
+  --am: #BD5226; --am-soft: #FBE9DE; --on-am: #FFFFFF;
+  --noon: #2473B5; --noon-soft: #E2EFFA; --on-noon: #FFFFFF;
+  --pm: #5750C4; --pm-soft: #EAE9FA; --on-pm: #FFFFFF;
+  /* 시간대별 하늘. 0은 맨 위(상태 막대 자리)라 흰 글씨도 검은 글씨도 읽히는 중간 밝기로 둔다. 1 → 3은 위에서 아래로. */
+  --am-0: #8090C4; --am-1: #C6D4EE; --am-2: #F7D3BF; --am-3: #F3A57C;
+  --am-ink: #33221B; --am-glass: rgba(255, 255, 255, .54); --am-glass-2: rgba(255, 255, 255, .38); --am-btn: #33221B; --am-btn-ink: #FFFFFF;
+  --am-hair: rgba(51, 34, 27, .16); --am-hair-2: rgba(51, 34, 27, .3);
+  --noon-0: #5492CC; --noon-1: #6FB3E8; --noon-2: #A9D4F3; --noon-3: #DCEEFA;
+  --noon-ink: #0E2B44; --noon-glass: rgba(255, 255, 255, .56); --noon-glass-2: rgba(255, 255, 255, .4); --noon-btn: #0E2B44; --noon-btn-ink: #FFFFFF;
+  --noon-hair: rgba(14, 43, 68, .16); --noon-hair-2: rgba(14, 43, 68, .3);
+  --pm-0: #14173A; --pm-1: #14173A; --pm-2: #2B2C63; --pm-3: #5E4E8E;
+  --pm-ink: #FFFFFF; --pm-glass: rgba(255, 255, 255, .14); --pm-glass-2: rgba(255, 255, 255, .13); --pm-btn: #FFFFFF; --pm-btn-ink: #1B1D49;
+  --pm-hair: rgba(255, 255, 255, .2); --pm-hair-2: rgba(255, 255, 255, .36);
+  /* 하늘 위에 찍는 세 가지 점. 밝은 하늘에는 짙은 색, 어두운 하늘에는 옅은 색. */
+  --d-am: #BD5226; --d-noon: #2473B5; --d-pm: #5750C4;
+  --n-am: #F2A27C; --n-noon: #7DBDF0; --n-pm: #ABA6F6;
+  --remote: rgba(22, 22, 26, .86); --remote-ink: rgba(255, 255, 255, .82); --remote-on: #FFFFFF; --remote-on-ink: #17171A; --remote-line: rgba(255, 255, 255, .18);
+  --scrim: rgba(0, 0, 0, .36);
+  --warn: #8A4B14;
+  --shadow: 0 1px 2px rgba(26, 26, 30, .05), 0 10px 24px -14px rgba(26, 26, 30, .18);
+  --lift: 0 30px 60px -30px rgba(0, 0, 0, .4);
+  --serif: "Noto Serif KR", "AppleMyungjo", "Nanum Myeongjo", "Batang", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  --gl: max(16px, env(safe-area-inset-left, 0px));
+  --gr: max(16px, env(safe-area-inset-right, 0px));
+  /* 상태 막대와 홈 막대 자리. 화면 전체를 덮는 면(시트)이 제 안쪽 여백을 잡을 때 쓴다. */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --stage: #050506; --bg: #0C0C0E; --card: #1C1C1F;
+    --ink: #F1F1F4; --ink-2: #A9A9B4; --ink-3: #8E8E99; --line: #2B2B30; --mute: rgba(241, 241, 244, .16);
+    --am: #F2A27C; --am-soft: #38241C; --on-am: #1D0F08;
+    --noon: #7DBDF0; --noon-soft: #162B3C; --on-noon: #06182A;
+    --pm: #ABA6F6; --pm-soft: #242346; --on-pm: #100F2B;
+    --am-0: #24284A; --am-1: #24284A; --am-2: #694557; --am-3: #B4694D;
+    --am-ink: #FFFFFF; --am-glass: rgba(18, 14, 22, .44); --am-glass-2: rgba(255, 255, 255, .16); --am-btn: #FFFFFF; --am-btn-ink: #3A211A;
+    --am-hair: rgba(255, 255, 255, .2); --am-hair-2: rgba(255, 255, 255, .36);
+    --noon-0: #143A5F; --noon-1: #143A5F; --noon-2: #27608F; --noon-3: #4881AE;
+    --noon-ink: #FFFFFF; --noon-glass: rgba(8, 20, 34, .44); --noon-glass-2: rgba(255, 255, 255, .17); --noon-btn: #FFFFFF; --noon-btn-ink: #0E2B44;
+    --noon-hair: rgba(255, 255, 255, .2); --noon-hair-2: rgba(255, 255, 255, .36);
+    --pm-0: #08091C; --pm-1: #08091C; --pm-2: #15163A; --pm-3: #322A59;
+    --pm-glass: rgba(255, 255, 255, .12); --pm-glass-2: rgba(255, 255, 255, .11);
+    --d-am: #F2A27C; --d-noon: #7DBDF0; --d-pm: #ABA6F6;
+    --remote: rgba(62, 62, 68, .86);
+    --warn: #E8B27A;
+    --shadow: 0 0 0 1px #2B2B30;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --stage: #050506; --bg: #0C0C0E; --card: #1C1C1F;
+  --ink: #F1F1F4; --ink-2: #A9A9B4; --ink-3: #8E8E99; --line: #2B2B30; --mute: rgba(241, 241, 244, .16);
+  --am: #F2A27C; --am-soft: #38241C; --on-am: #1D0F08;
+  --noon: #7DBDF0; --noon-soft: #162B3C; --on-noon: #06182A;
+  --pm: #ABA6F6; --pm-soft: #242346; --on-pm: #100F2B;
+  --am-0: #24284A; --am-1: #24284A; --am-2: #694557; --am-3: #B4694D;
+  --am-ink: #FFFFFF; --am-glass: rgba(18, 14, 22, .44); --am-glass-2: rgba(255, 255, 255, .16); --am-btn: #FFFFFF; --am-btn-ink: #3A211A;
+  --am-hair: rgba(255, 255, 255, .2); --am-hair-2: rgba(255, 255, 255, .36);
+  --noon-0: #143A5F; --noon-1: #143A5F; --noon-2: #27608F; --noon-3: #4881AE;
+  --noon-ink: #FFFFFF; --noon-glass: rgba(8, 20, 34, .44); --noon-glass-2: rgba(255, 255, 255, .17); --noon-btn: #FFFFFF; --noon-btn-ink: #0E2B44;
+  --noon-hair: rgba(255, 255, 255, .2); --noon-hair-2: rgba(255, 255, 255, .36);
+  --pm-0: #08091C; --pm-1: #08091C; --pm-2: #15163A; --pm-3: #322A59;
+  --pm-glass: rgba(255, 255, 255, .12); --pm-glass-2: rgba(255, 255, 255, .11);
+  --d-am: #F2A27C; --d-noon: #7DBDF0; --d-pm: #ABA6F6;
+  --remote: rgba(62, 62, 68, .86);
+  --warn: #E8B27A;
+  --shadow: 0 0 0 1px #2B2B30;
+  color-scheme: dark;
+}
+/* 지금 시간대의 색. 하늘 위 요소는 이 이름들만 쓴다. */
+:root, :root[data-time="am"] {
+  --sky-0: var(--am-0); --wp-ink: var(--am-ink); --glass: var(--am-glass); --glass-2: var(--am-glass-2);
+  --wp-btn: var(--am-btn); --wp-btn-ink: var(--am-btn-ink); --hair: var(--am-hair); --hair-2: var(--am-hair-2);
+  --now: var(--am); --now-soft: var(--am-soft); --on-now: var(--on-am);
+  --dot-am: var(--d-am); --dot-noon: var(--d-noon); --dot-pm: var(--d-pm);
+}
+:root[data-time="noon"] {
+  --sky-0: var(--noon-0); --wp-ink: var(--noon-ink); --glass: var(--noon-glass); --glass-2: var(--noon-glass-2);
+  --wp-btn: var(--noon-btn); --wp-btn-ink: var(--noon-btn-ink); --hair: var(--noon-hair); --hair-2: var(--noon-hair-2);
+  --now: var(--noon); --now-soft: var(--noon-soft); --on-now: var(--on-noon);
+}
+:root[data-time="pm"] {
+  --sky-0: var(--pm-0); --wp-ink: var(--pm-ink); --glass: var(--pm-glass); --glass-2: var(--pm-glass-2);
+  --wp-btn: var(--pm-btn); --wp-btn-ink: var(--pm-btn-ink); --hair: var(--pm-hair); --hair-2: var(--pm-hair-2);
+  --now: var(--pm); --now-soft: var(--pm-soft); --on-now: var(--on-pm);
+  --dot-am: var(--n-am); --dot-noon: var(--n-noon); --dot-pm: var(--n-pm);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { height: 100%; box-sizing: border-box; background-color: var(--sky-0); }
+body {
+  height: 100%; margin: 0; overflow: hidden; background-color: var(--sky-0); color: var(--wp-ink);
+  font-family: var(--sans); font-size: 16px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
+  word-break: keep-all; overflow-wrap: anywhere;
+  overscroll-behavior: none; touch-action: manipulation;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+button[disabled] { cursor: default; }
+textarea { font: inherit; color: inherit; }
+h1, h2, h3, p, ul, blockquote { margin: 0; padding: 0; }
+ul { list-style: none; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+/* 따옴표 뒤의 조사가 다음 줄로 혼자 떨어지지 않게 묶는다. */
+.nb { white-space: nowrap; }
+.ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── 화면과 하늘 ── */
+.stage { height: 100%; display: flex; justify-content: center; }
+.screen { position: relative; flex: 0 1 480px; min-width: 0; height: 100%; overflow: hidden; isolation: isolate; color: var(--wp-ink); }
+/* 휴대폰에서는 하늘이 상태 막대 뒤와 홈 막대 뒤까지 화면 전체를 덮는다. */
+.wall { position: fixed; inset: 0; z-index: 0; }
+.wp { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; }
+.wp-am { background: linear-gradient(180deg, var(--am-0) 0, var(--am-1) 140px, var(--am-2) 56%, var(--am-3) 100%); }
+.wp-noon { background: linear-gradient(180deg, var(--noon-0) 0, var(--noon-1) 140px, var(--noon-2) 52%, var(--noon-3) 100%); }
+.wp-pm { background: linear-gradient(180deg, var(--pm-0) 0, var(--pm-1) 140px, var(--pm-2) 55%, var(--pm-3) 100%); }
+:root:not([data-time]) .wp-am, :root[data-time="am"] .wp-am, :root[data-time="noon"] .wp-noon, :root[data-time="pm"] .wp-pm { opacity: 1; }
+.app { position: absolute; inset: 0; z-index: 1; }
+@media (min-width: 700px) and (min-height: 620px) {
+  html, body { background-color: var(--stage); }
+  .stage {
+    align-items: center; padding-block: 24px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .screen { flex-basis: 410px; max-height: 860px; border-radius: 36px; box-shadow: var(--lift); }
+  .wall { position: absolute; }
+}
+
+/* ── 하늘 위에서 함께 쓰는 것 ── */
+.eyebrow { font-size: 13px; line-height: 1.4; font-weight: 600; opacity: .84; }
+h1 { margin-top: 1px; font-size: 28px; line-height: 1.25; font-weight: 700; letter-spacing: -.03em; }
+.pill {
+  flex: none; min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--glass-2);
+  display: inline-flex; align-items: center; gap: 2px; font-size: 14px; font-weight: 700; letter-spacing: -.01em;
+  transition: transform .15s, opacity .15s;
+}
+.pill:active { transform: scale(.96); opacity: .8; }
+.pill .ic { width: 18px; height: 18px; stroke-width: 2.2; margin-right: -4px; }
+.icon-btn { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; transition: background .15s, transform .15s; }
+.icon-btn:active { background: var(--mute); transform: scale(.94); }
+.icon-btn .ic { width: 24px; height: 24px; }
+
+/* 홈 화면 추가 안내 (Safari에서 열었을 때만). 제목 아래 흐름 안에 놓아 아무것도 가리지 않는다. */
+.install {
+  flex: none; display: flex; align-items: flex-start; gap: 4px; padding: 14px 6px 14px 16px;
+  border-radius: 20px; background: var(--wp-btn); color: var(--wp-btn-ink);
+}
+.install-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.install-text b { font-size: 14.5px; line-height: 1.45; font-weight: 700; }
+.install-text p { font-size: 13px; line-height: 1.6; opacity: .88; text-wrap: pretty; }
+.install .icon-btn { margin: -8px 0 0 0; }
+.install .icon-btn:active { background: rgba(127, 127, 127, .3); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+
+/* ── 하루 세 번: 하늘 위에서 한 화면을 아래로 읽는다. 위에는 오늘의 세 번(탭), 가운데는 고른 말씀, 아래는 최근 7일. ── */
+.scroll {
+  position: absolute; inset: 0; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: none;
+  padding: 16px var(--gr) 44px var(--gl);
+  /* 위아래 끝에서 내용이 하늘 속으로 흐려지며 사라진다. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 22px), transparent 100%);
+}
+.scroll::-webkit-scrollbar { display: none; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; -webkit-user-select: none; user-select: none; }
+.top-tx { min-width: 0; }
+.top-ref { margin-top: 2px; font-size: 13.5px; opacity: .84; }
+.ring { flex: none; position: relative; width: 64px; height: 64px; border-radius: 50%; background: var(--glass-2); display: grid; place-items: center; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rg { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 44.5 125.2; opacity: .26; transition: opacity .4s, stroke .4s; }
+.rg.is-on { opacity: 1; }
+.rg.is-on[data-m="am"] { stroke: var(--dot-am); }
+.rg.is-on[data-m="noon"] { stroke: var(--dot-noon); }
+.rg.is-on[data-m="pm"] { stroke: var(--dot-pm); }
+.install { margin-bottom: 10px; }
+.all-done { margin-bottom: 10px; padding: 14px 16px; border-radius: 18px; background: var(--glass-2); font-size: 15px; line-height: 1.55; font-weight: 600; text-wrap: pretty; }
+
+/* 오늘의 세 번 */
+.tabs { display: flex; gap: 8px; }
+.tab {
+  flex: 1; min-width: 0; min-height: 66px; padding: 10px 12px; border-radius: 18px; background: var(--glass-2); text-align: left;
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  transition: background .2s, box-shadow .2s, opacity .2s, transform .15s;
+}
+.tab:active { transform: scale(.97); }
+.tab[aria-selected="true"] { background: var(--glass); box-shadow: inset 0 0 0 1.5px var(--wp-ink); }
+.tab[disabled] { opacity: .56; }
+.tab[disabled]:active { transform: none; }
+.tab-top { display: flex; align-items: center; gap: 5px; font-size: 15px; line-height: 1.3; font-weight: 700; letter-spacing: -.015em; }
+.tab-top .ic { width: 16px; height: 16px; stroke-width: 2.1; }
+.tab-sub { font-size: 12px; line-height: 1.4; font-weight: 500; opacity: .86; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+
+/* 고른 말씀 */
+.moment { margin-top: 10px; padding: 18px 18px 20px; border-radius: 24px; background: var(--glass); }
+.moment.is-in > *, .moment .is-new { animation: bodyIn .3s ease both; }
+@keyframes bodyIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.mo-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 26px; -webkit-user-select: none; user-select: none; }
+.mo-name { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; letter-spacing: -.01em; }
+.mo-name .ic { width: 18px; height: 18px; stroke-width: 2; }
+.mo-state { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; opacity: .86; text-align: right; }
+.mo-state .ic { width: 16px; height: 16px; stroke-width: 2.4; }
+.mo-badge { flex: none; padding: 4px 11px; border-radius: 13px; background: var(--wp-btn); color: var(--wp-btn-ink); font-size: 12.5px; font-weight: 700; }
+.mo-verse { margin-top: 12px; padding: 14px 16px; border-radius: 16px; background: var(--glass-2); font-family: var(--serif); font-size: 17.5px; line-height: 1.85; text-wrap: pretty; }
+.mo-verse p + p { margin-top: 2px; }
+.mo-verse.is-one { font-size: 19px; line-height: 1.7; font-weight: 500; }
+.mo-verse cite { display: block; margin-top: 6px; font-family: var(--sans); font-style: normal; font-size: 12.5px; line-height: 1.4; font-weight: 700; opacity: .76; }
+.vn { font-family: var(--sans); font-size: 11px; font-weight: 700; opacity: .72; vertical-align: .5em; margin-right: 5px; line-height: 0; font-variant-numeric: tabular-nums; }
+.mo-label { margin-top: 16px; font-size: 12.5px; font-weight: 700; opacity: .76; }
+.mo-think { margin-top: 4px; font-size: 16px; line-height: 1.72; text-wrap: pretty; }
+.mo-q { margin-top: 18px; font-size: 17px; line-height: 1.45; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+.mo-opts { margin-top: 10px; display: flex; gap: 8px; }
+.opt { flex: 1; min-width: 0; min-height: 46px; padding: 0 6px; border-radius: 14px; background: var(--glass-2); font-size: 15px; font-weight: 600; transition: background .2s, color .2s, transform .15s; }
+.opt:active { transform: scale(.96); }
+.opt[aria-pressed="true"] { background: var(--wp-btn); color: var(--wp-btn-ink); }
+.mo-reply { margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: var(--glass-2); font-size: 15.5px; line-height: 1.65; text-wrap: pretty; }
+.mo-note {
+  display: block; width: 100%; min-height: 76px; margin-top: 10px; padding: 12px 14px; border: 0; outline: 0; resize: none;
+  border-radius: 14px; background: var(--glass-2); box-shadow: inset 0 0 0 1px var(--hair);
+  font-family: var(--serif); font-size: 16.5px; line-height: 1.65; -webkit-appearance: none; appearance: none; transition: box-shadow .15s;
+}
+.mo-note:focus { box-shadow: inset 0 0 0 1.5px var(--wp-ink); }
+.mo-note::placeholder { font-family: var(--sans); font-size: 15.5px; color: var(--wp-ink); opacity: .62; }
+.mo-line { margin-top: 14px; font-family: var(--serif); font-size: 17px; line-height: 1.65; font-weight: 500; text-wrap: pretty; }
+.mo-line span { display: block; margin-bottom: 2px; font-family: var(--sans); font-size: 12.5px; font-weight: 700; opacity: .76; }
+.mo-cta { margin-top: 16px; width: 100%; min-height: 52px; border-radius: 16px; background: var(--wp-btn); color: var(--wp-btn-ink); font-size: 16px; font-weight: 700; transition: transform .15s, opacity .15s; }
+.mo-cta:active { transform: scale(.98); opacity: .9; }
+.mo-warn { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--card); color: var(--warn); font-size: 13px; line-height: 1.6; }
+/* 마친 뒤: 맺는 말과 다음 말씀 */
+.mo-end { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--hair); }
+.mo-result { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; }
+.mo-result .ic { width: 17px; height: 17px; stroke-width: 2.4; }
+.mo-close { margin-top: 6px; font-size: 16.5px; line-height: 1.5; font-weight: 700; letter-spacing: -.015em; text-wrap: pretty; }
+.mo-foot { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.mo-next { font-size: 13.5px; line-height: 1.5; opacity: .86; }
+.mo-foot .pill { background: var(--wp-btn); color: var(--wp-btn-ink); padding: 0 12px 0 16px; }
+.mo-foot .pill.is-quiet { background: var(--glass-2); color: inherit; padding: 0 16px; }
+
+/* 최근 7일 */
+.week, .lines { margin-top: 10px; padding: 18px 16px 16px; border-radius: 24px; background: var(--glass); }
+.week-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.week h2, .lines h2 { font-size: 17px; line-height: 1.35; font-weight: 700; letter-spacing: -.02em; }
+.week-head p { font-size: 13px; opacity: .84; font-variant-numeric: tabular-nums; }
+.week-grid { margin-top: 12px; display: grid; grid-template-columns: 26px repeat(7, minmax(0, 1fr)); row-gap: 10px; align-items: center; justify-items: center; -webkit-user-select: none; user-select: none; }
+.wk-day { font-size: 12px; font-weight: 500; opacity: .76; }
+.wk-day.is-today { font-weight: 700; opacity: 1; }
+.wk-lab { justify-self: start; display: grid; place-items: center; opacity: .76; }
+.wk-lab .ic { width: 17px; height: 17px; }
+.wk-dot { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--hair-2); transition: background .3s, box-shadow .3s; }
+.wk-dot.is-on { box-shadow: none; }
+.wk-dot.am.is-on { background: var(--dot-am); }
+.wk-dot.noon.is-on { background: var(--dot-noon); }
+.wk-dot.pm.is-on { background: var(--dot-pm); }
+
+/* 남긴 한 줄 */
+.lines { padding-bottom: 6px; }
+.lines ul { margin-top: 6px; }
+.lines li { padding: 12px 0; }
+.lines li + li { border-top: 1px solid var(--hair); }
+.ln-text { font-family: var(--serif); font-size: 16.5px; line-height: 1.62; font-weight: 500; text-wrap: pretty; }
+.ln-meta { margin-top: 2px; font-size: 12.5px; opacity: .8; font-variant-numeric: tabular-nums; }
+.foot-note { margin-top: 14px; padding: 0 4px; font-size: 12.5px; line-height: 1.6; opacity: .84; text-wrap: pretty; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="screen" id="screen">
+    <div class="wall" aria-hidden="true"><i class="wp wp-am"></i><i class="wp wp-noon"></i><i class="wp wp-pm"></i></div>
+
+    <main class="app" id="app">
+      <div class="scroll" id="scroll">
+        <header class="top">
+          <div class="top-tx">
+            <p class="eyebrow" id="today-date"></p>
+            <h1>오늘의 말씀</h1>
+            <p class="top-ref">마태복음 11:28–30 · 개역한글</p>
+          </div>
+          <div class="ring" id="ring" role="img" aria-label="오늘 세 번 가운데 0번">
+            <svg viewBox="0 0 72 72" aria-hidden="true">
+              <circle class="rg" data-m="am" cx="36" cy="36" r="27" transform="rotate(-77.2 36 36)"/>
+              <circle class="rg" data-m="noon" cx="36" cy="36" r="27" transform="rotate(42.8 36 36)"/>
+              <circle class="rg" data-m="pm" cx="36" cy="36" r="27" transform="rotate(162.8 36 36)"/>
+            </svg>
+            <span id="ring-count" aria-hidden="true">0/3</span>
+          </div>
+        </header>
+
+    <div class="install" id="install" role="status" hidden>
+      <div class="install-text">
+        <b>홈 화면에 추가하면 앱처럼 열려요</b>
+        <p>Safari에서 공유 버튼을 누르고 <span class="nb">‘홈 화면에 추가’를</span> 고르세요. 공유 버튼이 안 보이면 주소창 옆 <span class="nb">⋯ 안에</span> 있어요.</p>
+      </div>
+      <button class="icon-btn" id="install-close" type="button" aria-label="안내 닫기">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+      </button>
+    </div>
+
+        <p class="all-done" id="all-done" hidden>오늘의 세 번을 모두 마쳤어요. 내일 아침에 다시 만나요.</p>
+
+        <div class="tabs" id="tabs" role="tablist" aria-label="오늘의 세 번"></div>
+        <section class="moment" id="moment" role="tabpanel"></section>
+
+        <section class="week" aria-label="최근 7일">
+          <div class="week-head"><h2>최근 7일</h2><p id="week-sum"></p></div>
+          <div class="week-grid" id="week-grid"></div>
+        </section>
+
+        <section class="lines" id="lines" aria-label="남긴 한 줄" hidden>
+          <h2>남긴 한 줄</h2>
+          <ul id="lines-list"></ul>
+        </section>
+
+        <p class="foot-note">기록은 이 기기에만 저장돼요. 홈 화면에서 앱을 지우면 함께 지워집니다. 알림은 아직 보내지 못해요.</p>
+      </div>
+    </main>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var root = document.documentElement;
+  var NS = 'http://www.w3.org/2000/svg';
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function h(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  var ICON = {
+    rise: 'M3 18.5h18M6.5 18.5a5.5 5.5 0 0 1 11 0M12 6v2.5M4.8 10.3l1.8 1.8M19.2 10.3l-1.8 1.8',
+    sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4',
+    moon: 'M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z',
+    check: 'M5.5 12.5l4.2 4.2 8.8-9.4',
+    chev: 'M6.5 9.5l5.5 5.5 5.5-5.5',
+    next: 'M9.5 6.5l5.5 5.5-5.5 5.5'
+  };
+  function icon(name, cls) {
+    var s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.setAttribute('class', 'ic' + (cls ? ' ' + cls : ''));
+    var p = document.createElementNS(NS, 'path'); p.setAttribute('d', ICON[name]); s.appendChild(p); return s;
+  }
+
+  /* 날짜와 시간대. 하루는 새벽 4시에 넘어간다. 자정을 넘겨 남긴 기록도 잠들기 전 그날의 것으로 두려는 것이다. */
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  var DAY_STARTS = 4;
+  var today, todayKey;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function dayOf(t) { var d = new Date(t.getTime()); d.setHours(d.getHours() - DAY_STARTS); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function keyOf(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function md(d) { return (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }
+  function full(d) { return md(d) + ' ' + WD[d.getDay()] + '요일'; }
+  function daysAgo(n) { return new Date(today.getFullYear(), today.getMonth(), today.getDate() - n); }
+  function keyDate(k) { var p = k.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function when(k) {
+    if (k === todayKey) return '오늘';
+    if (k === keyOf(daysAgo(1))) return '어제';
+    var d = keyDate(k);
+    return (d.getFullYear() !== today.getFullYear() ? d.getFullYear() + '년 ' : '') + md(d);
+  }
+  function isDayKey(k) { return /^\d{4}-\d{2}-\d{2}$/.test(k); }
+  /* 아침은 오전 4시부터, 점심은 오전 11시부터, 저녁은 오후 5시부터. */
+  function slotOf(t) { var H = t.getHours(); return H >= 4 && H < 11 ? 'am' : H >= 11 && H < 17 ? 'noon' : 'pm'; }
+  var forced = null;
+  function nowSlot() { return forced || slotOf(new Date()); }
+
+  /* 하늘을 시간대에 맞춘다. */
+  var themeMeta = $('meta[name="theme-color"]');
+  function paintSky(slot) {
+    if (root.getAttribute('data-time') !== slot) root.setAttribute('data-time', slot);
+    syncTheme();
+  }
+  function syncTheme() {
+    if (!themeMeta) return;
+    try { var c = getComputedStyle(root).getPropertyValue('--sky-0').trim(); if (c) themeMeta.setAttribute('content', c); } catch (e) {}
+  }
+  if (window.matchMedia) {
+    var scheme = window.matchMedia('(prefers-color-scheme: dark)');
+    var onScheme = function () { setTimeout(syncTheme, 0); };
+    if (scheme.addEventListener) scheme.addEventListener('change', onScheme); else if (scheme.addListener) scheme.addListener(onScheme);
+  }
+
+  /* 저장: 기록은 이 기기에만 둔다. */
+  function loadStore(key, ok) {
+    try { var d = JSON.parse(localStorage.getItem(key)); if (d && typeof d === 'object' && ok(d)) return d; } catch (e) {}
+    return null;
+  }
+  function saveStore(key, d) {
+    try { localStorage.setItem(key, JSON.stringify(d)); return true; } catch (e) { return false; }
+  }
+  /* 한 줄 입력란: 줄바꿈 대신 자판을 내리고, 자판이 내려간 뒤 화면이 밀린 채 남지 않게 한다. */
+  var afterTyping = function () {};
+  function oneLine(field) {
+    field.addEventListener('beforeinput', function (e) {
+      if (e.inputType === 'insertLineBreak' || e.inputType === 'insertParagraph') { e.preventDefault(); field.blur(); }
+    });
+    field.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); field.blur(); }
+    });
+    field.addEventListener('blur', function () {
+      setTimeout(function () { try { window.scrollTo(0, 0); } catch (e) {} }, 80);
+      afterTyping();
+    });
+  }
+  function clean(v) { return String(v || '').replace(/\s+/g, ' ').trim(); }
+
+  /* 홈 화면 앱: 한 번 연 뒤에는 인터넷 없이도 열리게 준비한다. */
+  var FONT_CACHE = 'haruse-fonts-v1';
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+  /* 처음 연 화면에서 받은 글꼴은 서비스 워커를 거치지 않으므로 여기서 따로 담아 둔다. */
+  function warmFonts() {
+    if (!('caches' in window) || !window.performance || !performance.getEntriesByType) return;
+    var urls = performance.getEntriesByType('resource').map(function (e) { return e.name; })
+      .filter(function (u) { return /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(u); });
+    if (!urls.length) return;
+    caches.open(FONT_CACHE).then(function (c) {
+      urls.forEach(function (u) {
+        c.match(u, { ignoreVary: true }).then(function (hit) { if (!hit) return c.add(u); }).catch(function () {});
+      });
+    }).catch(function () {});
+  }
+  window.addEventListener('load', function () { setTimeout(warmFonts, 1200); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(warmFonts, 400); });
+  /* 글자를 적으면 새 글꼴 조각을 받기도 하므로, 적고 난 뒤에도 한 번 더 담는다. */
+  afterTyping = function () { setTimeout(warmFonts, 600); };
+  if (navigator.storage && navigator.storage.persist) { try { navigator.storage.persist().catch(function () {}); } catch (e) {} }
+
+  /* Safari에서 열었을 때만 홈 화면 추가 방법을 알려 준다. */
+  var HINT_KEY = 'haruse-install-hint';
+  var standalone = navigator.standalone === true || !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  var iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var hintSeen = false;
+  try { hintSeen = localStorage.getItem(HINT_KEY) === '1'; } catch (e) {}
+  if (iOS && !standalone && !hintSeen) {
+    var install = $('#install');
+    install.hidden = false;
+    $('#install-close').addEventListener('click', function () {
+      install.hidden = true;
+      try { localStorage.setItem(HINT_KEY, '1'); } catch (e) {}
+    });
+  }
+
+  /* ── 하루 세 번: 같은 말씀을 하루 세 번, 세 가지 관점으로 ── */
+  var KEY = 'haruse-v1';
+  var VERSES = [
+    ['28', '수고하고 무거운 짐진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라'],
+    ['29', '나는 마음이 온유하고 겸손하니 나의 멍에를 메고 내게 배우라 그러면 너희 마음이 쉼을 얻으리니'],
+    ['30', '이는 내 멍에는 쉽고 내 짐은 가벼움이라 하시니라']
+  ];
+  var ORDER = ['am', 'noon', 'pm'];
+  var M = {
+    am: {
+      name: '아침', act: '읽기', icon: 'rise', from: '오전 4시',
+      think: '예수님은 잘 해낸 사람이 아니라 수고하고 짐 진 사람을 부르세요. 오늘 하루를 ‘해내야 할 일’이 아니라 ‘와도 된다’는 초대로 시작해 볼 수 있어요.',
+      close: '오늘 하루를 ‘와도 된다’는 초대로 시작해요.'
+    },
+    noon: {
+      name: '점심', act: '멈춤', icon: 'sun', from: '오전 11시', short: '나의 멍에를 메고 내게 배우라', cite: '마태복음 11:29',
+      think: '멍에는 두 마리 소가 나란히 메는 나무 틀이에요. 혼자 끄는 것이 아니라, 옆자리에 함께 메는 분이 계신다고 볼 수 있어요.',
+      q: '오전 동안 혼자 지고 있던 짐이 있었나요?',
+      opts: [
+        { t: '있었어요', re: '그 짐 옆자리에 함께 메는 분이 계세요. 지금 한 번 말씀드려 보세요.' },
+        { t: '없었어요', re: '감사한 오전이네요. 오후에도 그 가벼움이 이어지길 바라요.' },
+        { t: '모르겠어요', re: '괜찮아요. 오후에는 ‘혼자가 아니다’ 이 한 마디만 기억해 보세요.' }
+      ]
+    },
+    pm: {
+      name: '저녁', act: '돌아보기', icon: 'moon', from: '오후 5시', short: '내 멍에는 쉽고 내 짐은 가벼움이라', cite: '마태복음 11:30',
+      think: '쉼은 짐이 사라져서가 아니라, 지는 방식이 달라져서 온다고 볼 수 있어요. 오늘의 짐은 여기 내려놓고 쉬어도 돼요.',
+      q: '오늘 이 말씀이 떠오른 순간이 있었나요?',
+      opts: [
+        { t: '떠올랐어요', re: '말씀이 하루 속으로 들어왔네요. 그 순간을 한 줄로 남겨 보세요.' },
+        { t: '잊고 지냈어요', re: '괜찮아요. 지금 다시 읽는 이 순간도 말씀 앞에 선 시간이에요.' }
+      ],
+      close: '오늘의 짐은 여기 내려놓고 편히 쉬세요.'
+    }
+  };
+  var SUB = { done: '마쳤어요', now: '지금', missed: '지금 해도 돼요' };
+
+  /* 날짜별 기록: { v: 1, days: { 'YYYY-MM-DD': { done: { am, noon, pm }, noon: '고른 답', pm: '고른 답', note: '한 줄' } } } */
+  var data = loadStore(KEY, function (d) { return d.days && typeof d.days === 'object'; }) || { v: 1, days: {} };
+  var saveFailed = false;
+  var slot = null, sel = null;
+  function blank() { return { done: { am: false, noon: false, pm: false }, noon: '', pm: '', note: '' }; }
+  function rec(k) {
+    var d = data.days[k];
+    return d && typeof d === 'object' && d.done && typeof d.done === 'object' ? d : blank();
+  }
+  function day() { return rec(todayKey); }
+  function change(fn) {
+    var d = day(); fn(d);
+    data.days[todayKey] = d;
+    saveFailed = !saveStore(KEY, data);
+  }
+  function chosen(m) { var d = day(); return (M[m].opts || []).filter(function (x) { return x.t === d[m]; })[0] || null; }
+  function doneTag(m) { return m === 'am' ? '마음에 담았어요' : m === 'noon' ? '‘' + day().noon + '’라고 답했어요' : '하루를 마쳤어요'; }
+  function count() { var d = day(); return ORDER.filter(function (m) { return d.done[m]; }).length; }
+  function stateOf(m) {
+    var i = ORDER.indexOf(m), t = ORDER.indexOf(slot);
+    return day().done[m] ? 'done' : i === t ? 'now' : i < t ? 'missed' : 'soon';
+  }
+  /* 마친 말씀 아래에 붙는 한 줄: 다음 말씀이 언제 열리는지, 또는 지금 열려 있는지. */
+  function nextInfo(m) {
+    var d = day();
+    for (var j = ORDER.indexOf(m) + 1; j < 3; j++) {
+      var k = ORDER[j];
+      if (d.done[k]) continue;
+      return stateOf(k) === 'soon' ? { text: '다음 말씀은 ' + M[k].from + '부터 열려요.' } : { text: M[k].name + ' 말씀이 기다리고 있어요.', go: k };
+    }
+    return { text: '내일 아침에 다시 만나요.' };
+  }
+
+  /* ── 그리기 ── */
+  var scroller = $('#scroll');
+  function paintTop() {
+    var d = day(), n = count();
+    $('#today-date').textContent = full(today);
+    $('#ring-count').textContent = n + '/3';
+    $('#ring').setAttribute('aria-label', '오늘 세 번 가운데 ' + n + '번');
+    $$('.rg').forEach(function (c) { c.classList.toggle('is-on', !!d.done[c.getAttribute('data-m')]); });
+    $('#all-done').hidden = n < 3;
+  }
+
+  var tabEls = {};
+  function buildTabs() {
+    var box = $('#tabs');
+    ORDER.forEach(function (m) {
+      var b = h('button', 'tab'); b.type = 'button'; b.id = 'tab-' + m; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'moment');
+      b.appendChild(h('span', 'tab-top')); b.appendChild(h('span', 'tab-sub'));
+      b.addEventListener('click', function () { if (b.disabled || sel === m) return; show(m); });
+      box.appendChild(b); tabEls[m] = b;
+    });
+  }
+  function paintTabs() {
+    ORDER.forEach(function (m) {
+      var b = tabEls[m], st = stateOf(m), top = b.firstChild;
+      b.setAttribute('data-state', st);
+      b.setAttribute('aria-selected', String(sel === m));
+      b.disabled = st === 'soon';
+      top.textContent = ''; top.appendChild(icon(st === 'done' ? 'check' : M[m].icon)); top.appendChild(document.createTextNode(M[m].name));
+      b.lastChild.textContent = st === 'soon' ? M[m].from + '부터' : SUB[st];
+    });
+  }
+  function show(m) {
+    sel = m; paintTabs(); paintMoment('all');
+    var top = $('#tabs').offsetTop - 12;
+    if (scroller.scrollTop > top) scroller.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  function paintMoment(fresh) {
+    var m = sel, mm = M[m], d = day(), st = stateOf(m), done = !!d.done[m], ans = chosen(m);
+    var f = document.createDocumentFragment(), q;
+    var head = h('div', 'mo-head');
+    var name = h('p', 'mo-name'); name.appendChild(icon(mm.icon)); name.appendChild(document.createTextNode(mm.name + ' · ' + mm.act)); head.appendChild(name);
+    if (st === 'now') head.appendChild(h('span', 'mo-badge', '지금'));
+    else if (st === 'missed') head.appendChild(h('span', 'mo-state', '지금 해도 괜찮아요'));
+    f.appendChild(head);
+
+    if (m === 'am') {
+      q = h('blockquote', 'mo-verse');
+      VERSES.forEach(function (v) { var p = h('p'); p.appendChild(h('span', 'vn', v[0])); p.appendChild(document.createTextNode(v[1])); q.appendChild(p); });
+    } else {
+      q = h('blockquote', 'mo-verse is-one', '“' + mm.short + '”'); q.appendChild(h('cite', '', mm.cite));
+    }
+    f.appendChild(q);
+    f.appendChild(h('p', 'mo-label', '이렇게 생각해 볼 수 있어요'));
+    f.appendChild(h('p', 'mo-think', mm.think));
+
+    if (m !== 'am') {
+      f.appendChild(h('p', 'mo-q', mm.q));
+      var opts = h('div', 'mo-opts');
+      mm.opts.forEach(function (o) {
+        var bt = h('button', 'opt', o.t); bt.type = 'button'; bt.setAttribute('aria-pressed', String(d[m] === o.t));
+        bt.addEventListener('click', function () {
+          if (day()[m] === o.t) return;
+          change(function (x) { x[m] = o.t; if (m === 'noon') x.done.noon = true; });
+          render('reply');
+        });
+        opts.appendChild(bt);
+      });
+      f.appendChild(opts);
+      if (ans) { var re = h('p', 'mo-reply' + (fresh === 'reply' ? ' is-new' : ''), ans.re); re.setAttribute('role', 'status'); f.appendChild(re); }
+    }
+
+    if (m === 'am' && !done) {
+      var c = h('button', 'mo-cta', '마음에 담기'); c.type = 'button';
+      c.addEventListener('click', function () { change(function (x) { x.done.am = true; }); render('end'); });
+      f.appendChild(c);
+    }
+    if (m === 'pm' && !done && ans) {
+      var ta = h('textarea', 'mo-note'); ta.id = 'pm-note'; ta.maxLength = 80; ta.rows = 2; ta.value = d.note || '';
+      ta.placeholder = '오늘의 한 줄. 적지 않아도 괜찮아요'; ta.setAttribute('aria-label', '오늘의 한 줄');
+      ta.setAttribute('enterkeyhint', 'done'); ta.setAttribute('autocomplete', 'off');
+      ta.addEventListener('input', function () { change(function (x) { x.note = clean(ta.value); }); });
+      oneLine(ta);
+      f.appendChild(ta);
+      var c2 = h('button', 'mo-cta', '하루 마치기'); c2.type = 'button';
+      c2.addEventListener('click', function () { change(function (x) { x.note = clean(ta.value); x.done.pm = true; }); render('end'); });
+      f.appendChild(c2);
+    }
+    if (m === 'pm' && done && d.note) {
+      var ln = h('p', 'mo-line'); ln.appendChild(h('span', '', '오늘의 한 줄')); ln.appendChild(document.createTextNode(d.note)); f.appendChild(ln);
+    }
+    if (saveFailed) f.appendChild(h('p', 'mo-warn', '이 기기에 저장하지 못했어요. 화면을 닫으면 오늘의 기록이 사라질 수 있어요.'));
+
+    if (done) {
+      var end = h('div', 'mo-end' + (fresh === 'end' || fresh === 'reply' ? ' is-new' : ''));
+      if (m !== 'noon') {
+        var r = h('p', 'mo-result'); r.appendChild(icon('check')); r.appendChild(document.createTextNode(doneTag(m))); end.appendChild(r);
+        end.appendChild(h('p', 'mo-close', mm.close));
+      }
+      var nx = nextInfo(m), foot = h('div', 'mo-foot');
+      foot.appendChild(h('p', 'mo-next', nx.text));
+      if (nx.go) {
+        var go = h('button', 'pill', M[nx.go].name + ' 말씀 보기'); go.type = 'button'; go.appendChild(icon('next'));
+        go.addEventListener('click', function () { show(nx.go); });
+        foot.appendChild(go);
+      } else if (m === 'pm') {
+        var redo = h('button', 'pill is-quiet', '고치기'); redo.type = 'button';
+        redo.addEventListener('click', function () { change(function (x) { x.done.pm = false; }); render(); });
+        foot.appendChild(redo);
+      }
+      end.appendChild(foot);
+      f.appendChild(end);
+    }
+
+    var box = $('#moment');
+    box.setAttribute('aria-labelledby', 'tab-' + m); box.setAttribute('data-m', m); box.setAttribute('data-state', st);
+    box.textContent = ''; box.appendChild(f);
+    box.classList.remove('is-in');
+    if (fresh === 'all') { void box.offsetWidth; box.classList.add('is-in'); }
+  }
+
+  function paintWeek() {
+    var g = $('#week-grid'); g.textContent = '';
+    g.appendChild(h('span'));
+    for (var n = 6; n >= 0; n--) g.appendChild(h('span', 'wk-day' + (n === 0 ? ' is-today' : ''), n === 0 ? '오늘' : WD[daysAgo(n).getDay()]));
+    var total = 0;
+    ORDER.forEach(function (m) {
+      var lab = h('span', 'wk-lab'); lab.setAttribute('role', 'img'); lab.setAttribute('aria-label', M[m].name); lab.appendChild(icon(M[m].icon)); g.appendChild(lab);
+      for (var n2 = 6; n2 >= 0; n2--) {
+        var on = !!rec(keyOf(daysAgo(n2))).done[m];
+        if (on) total++;
+        g.appendChild(h('i', 'wk-dot ' + m + (on ? ' is-on' : '')));
+      }
+    });
+    $('#week-sum').textContent = '21번 가운데 ' + total + '번';
+  }
+  function paintLines() {
+    var keys = Object.keys(data.days).filter(function (k) { if (!isDayKey(k)) return false; var d = rec(k); return d.done.pm && clean(d.note); }).sort().reverse();
+    var list = $('#lines-list'); list.textContent = '';
+    $('#lines').hidden = keys.length === 0;
+    keys.forEach(function (k) {
+      var li = h('li'); li.appendChild(h('p', 'ln-text', rec(k).note)); li.appendChild(h('p', 'ln-meta', when(k) + ' 저녁')); list.appendChild(li);
+    });
+  }
+  function render(fresh) { paintTop(); paintTabs(); paintMoment(fresh); paintWeek(); paintLines(); }
+
+  /* 시간이 흐르면 하늘과 '지금'의 말씀을 바꾸고, 하루가 넘어가면 새 하루로 넘긴다. */
+  function onClock() {
+    var s = nowSlot(), t = dayOf(new Date()), k = keyOf(t);
+    if (s === slot && k === todayKey) return;
+    slot = s; today = t; todayKey = k; sel = s; saveFailed = false;
+    paintSky(s); render('all');
+    scroller.scrollTop = 0;
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) onClock(); });
+  window.addEventListener('pageshow', onClock);
+  window.addEventListener('focus', onClock);
+  setInterval(onClock, 30000);
+
+  today = dayOf(new Date()); todayKey = keyOf(today); slot = nowSlot(); sel = slot;
+  paintSky(slot); buildTabs(); render();
+
+  /* 아직 열지 않은 말씀의 글꼴도 미리 받아 두어, 인터넷이 없을 때에도 같은 글씨로 보이게 한다. */
+  if (document.fonts && document.fonts.load) {
+    try {
+      document.fonts.load('400 18px "Noto Serif KR"', VERSES.map(function (v) { return v[1]; }).join(' '));
+      document.fonts.load('500 19px "Noto Serif KR"', '“”' + M.noon.short + M.pm.short);
+    } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>

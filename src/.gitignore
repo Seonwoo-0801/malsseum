@@ -1,0 +1,4 @@
+# 만들 때 생기는 것: 미리보기 페이지와 점검 사진
+out/
+test/shots/
+node_modules/

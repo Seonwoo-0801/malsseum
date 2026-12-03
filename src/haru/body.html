@@ -1,0 +1,45 @@
+<div class="stage">
+  <div class="screen" id="screen">
+    <div class="wall" aria-hidden="true"><i class="wp wp-am"></i><i class="wp wp-noon"></i><i class="wp wp-pm"></i></div>
+
+    <main class="app" id="app">
+      <div class="scroll" id="scroll">
+        <header class="top">
+          <div class="top-tx">
+            <p class="eyebrow" id="today-date"></p>
+            <h1>오늘의 말씀</h1>
+            <p class="top-ref">마태복음 11:28–30 · 개역한글</p>
+          </div>
+          <div class="ring" id="ring" role="img" aria-label="오늘 세 번 가운데 0번">
+            <svg viewBox="0 0 72 72" aria-hidden="true">
+              <circle class="rg" data-m="am" cx="36" cy="36" r="27" transform="rotate(-77.2 36 36)"/>
+              <circle class="rg" data-m="noon" cx="36" cy="36" r="27" transform="rotate(42.8 36 36)"/>
+              <circle class="rg" data-m="pm" cx="36" cy="36" r="27" transform="rotate(162.8 36 36)"/>
+            </svg>
+            <span id="ring-count" aria-hidden="true">0/3</span>
+          </div>
+        </header>
+
+<!--INSTALL-->
+        <p class="all-done" id="all-done" hidden>오늘의 세 번을 모두 마쳤어요. 내일 아침에 다시 만나요.</p>
+
+        <div class="tabs" id="tabs" role="tablist" aria-label="오늘의 세 번"></div>
+        <section class="moment" id="moment" role="tabpanel"></section>
+
+        <section class="week" aria-label="최근 7일">
+          <div class="week-head"><h2>최근 7일</h2><p id="week-sum"></p></div>
+          <div class="week-grid" id="week-grid"></div>
+        </section>
+
+        <section class="lines" id="lines" aria-label="남긴 한 줄" hidden>
+          <h2>남긴 한 줄</h2>
+          <ul id="lines-list"></ul>
+        </section>
+
+        <!--PWA--><p class="foot-note">기록은 이 기기에만 저장돼요. 홈 화면에서 앱을 지우면 함께 지워집니다. 알림은 아직 보내지 못해요.</p><!--/PWA-->
+        <!--ART--><p class="foot-note">기록은 이 기기에만 저장돼요.</p><!--/ART-->
+      </div>
+<!--REMOTE-->
+    </main>
+  </div>
+</div>

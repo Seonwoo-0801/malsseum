@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #5AA6E0; }
+  /* 1024 기준. 아침(주황) → 점심(파랑) → 저녁(남보라)으로 흐르는 바탕에 세 번을 뜻하는 점 셋. 시안 5의 앱 아이콘을 홈 화면에서 잘 보이게 점만 조금 키웠다. */
+  .icon {
+    width: 1024px; height: 1024px; position: relative; overflow: hidden; display: grid; place-items: center;
+    background: linear-gradient(135deg, #F29A6C, #5AA6E0 52%, #5750C4);
+  }
+  .icon svg { width: calc(74% * var(--k, 1)); height: calc(74% * var(--k, 1)); fill: #FFFFFF; }
+  .maskable svg { --k: .8; }
+</style>
+</head>
+<body>
+<div class="icon" id="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="15.5" r="2.4"/><circle cx="12" cy="8.5" r="2.4"/><circle cx="18.5" cy="15.5" r="2.4"/></svg></div>
+</body>
+</html>

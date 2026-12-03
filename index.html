@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>말씀 앱</title>
+<meta name="description" content="한절과 하루 세 번, 말씀 앱 두 가지.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#5492CC">
+<link rel="icon" type="image/png" sizes="192x192" href="haru/icons/icon-192.png">
+<link rel="apple-touch-icon" href="haru/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600&display=swap">
+<script>(function () { var H = new Date().getHours(); document.documentElement.setAttribute('data-time', H >= 4 && H < 11 ? 'am' : H >= 11 && H < 17 ? 'noon' : 'pm'); })();</script>
+<style>
+:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+[hidden] { display: none !important; }
+/* 레이아웃: 휴대폰에서는 화면 전체가 앱이고 하늘 배경이 화면 끝까지 깔린다. 넓은 화면에서는 같은 앱을 가운데 한 장으로 놓는다.
+   색은 시안 5(하루 세 번)의 것이다. 하늘은 시간대를 따라 아침(주황) · 점심(파랑) · 저녁(남보라)으로 바뀌고,
+   하늘 위의 글씨와 유리판은 그 시간대의 잉크색 하나만 쓴다. 시트처럼 하늘을 덮는 면은 밝은 회색 바탕에 흰 카드다. */
+:root {
+  --stage: #E6E6EA;
+  --bg: #F2F2F6;
+  --card: #FFFFFF;
+  --ink: #1A1A1E;
+  --ink-2: #55555E;
+  --ink-3: #6C6C76;
+  --line: #E3E3EA;
+  --mute: rgba(26, 26, 30, .12);
+  --am: #BD5226; --am-soft: #FBE9DE; --on-am: #FFFFFF;
+  --noon: #2473B5; --noon-soft: #E2EFFA; --on-noon: #FFFFFF;
+  --pm: #5750C4; --pm-soft: #EAE9FA; --on-pm: #FFFFFF;
+  /* 시간대별 하늘. 0은 맨 위(상태 막대 자리)라 흰 글씨도 검은 글씨도 읽히는 중간 밝기로 둔다. 1 → 3은 위에서 아래로. */
+  --am-0: #8090C4; --am-1: #C6D4EE; --am-2: #F7D3BF; --am-3: #F3A57C;
+  --am-ink: #33221B; --am-glass: rgba(255, 255, 255, .54); --am-glass-2: rgba(255, 255, 255, .38); --am-btn: #33221B; --am-btn-ink: #FFFFFF;
+  --am-hair: rgba(51, 34, 27, .16); --am-hair-2: rgba(51, 34, 27, .3);
+  --noon-0: #5492CC; --noon-1: #6FB3E8; --noon-2: #A9D4F3; --noon-3: #DCEEFA;
+  --noon-ink: #0E2B44; --noon-glass: rgba(255, 255, 255, .56); --noon-glass-2: rgba(255, 255, 255, .4); --noon-btn: #0E2B44; --noon-btn-ink: #FFFFFF;
+  --noon-hair: rgba(14, 43, 68, .16); --noon-hair-2: rgba(14, 43, 68, .3);
+  --pm-0: #14173A; --pm-1: #14173A; --pm-2: #2B2C63; --pm-3: #5E4E8E;
+  --pm-ink: #FFFFFF; --pm-glass: rgba(255, 255, 255, .14); --pm-glass-2: rgba(255, 255, 255, .13); --pm-btn: #FFFFFF; --pm-btn-ink: #1B1D49;
+  --pm-hair: rgba(255, 255, 255, .2); --pm-hair-2: rgba(255, 255, 255, .36);
+  /* 하늘 위에 찍는 세 가지 점. 밝은 하늘에는 짙은 색, 어두운 하늘에는 옅은 색. */
+  --d-am: #BD5226; --d-noon: #2473B5; --d-pm: #5750C4;
+  --n-am: #F2A27C; --n-noon: #7DBDF0; --n-pm: #ABA6F6;
+  --remote: rgba(22, 22, 26, .86); --remote-ink: rgba(255, 255, 255, .82); --remote-on: #FFFFFF; --remote-on-ink: #17171A; --remote-line: rgba(255, 255, 255, .18);
+  --scrim: rgba(0, 0, 0, .36);
+  --warn: #8A4B14;
+  --shadow: 0 1px 2px rgba(26, 26, 30, .05), 0 10px 24px -14px rgba(26, 26, 30, .18);
+  --lift: 0 30px 60px -30px rgba(0, 0, 0, .4);
+  --serif: "Noto Serif KR", "AppleMyungjo", "Nanum Myeongjo", "Batang", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  --gl: max(16px, env(safe-area-inset-left, 0px));
+  --gr: max(16px, env(safe-area-inset-right, 0px));
+  /* 상태 막대와 홈 막대 자리. 화면 전체를 덮는 면(시트)이 제 안쪽 여백을 잡을 때 쓴다. */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --stage: #050506; --bg: #0C0C0E; --card: #1C1C1F;
+    --ink: #F1F1F4; --ink-2: #A9A9B4; --ink-3: #8E8E99; --line: #2B2B30; --mute: rgba(241, 241, 244, .16);
+    --am: #F2A27C; --am-soft: #38241C; --on-am: #1D0F08;
+    --noon: #7DBDF0; --noon-soft: #162B3C; --on-noon: #06182A;
+    --pm: #ABA6F6; --pm-soft: #242346; --on-pm: #100F2B;
+    --am-0: #24284A; --am-1: #24284A; --am-2: #694557; --am-3: #B4694D;
+    --am-ink: #FFFFFF; --am-glass: rgba(18, 14, 22, .44); --am-glass-2: rgba(255, 255, 255, .16); --am-btn: #FFFFFF; --am-btn-ink: #3A211A;
+    --am-hair: rgba(255, 255, 255, .2); --am-hair-2: rgba(255, 255, 255, .36);
+    --noon-0: #143A5F; --noon-1: #143A5F; --noon-2: #27608F; --noon-3: #4881AE;
+    --noon-ink: #FFFFFF; --noon-glass: rgba(8, 20, 34, .44); --noon-glass-2: rgba(255, 255, 255, .17); --noon-btn: #FFFFFF; --noon-btn-ink: #0E2B44;
+    --noon-hair: rgba(255, 255, 255, .2); --noon-hair-2: rgba(255, 255, 255, .36);
+    --pm-0: #08091C; --pm-1: #08091C; --pm-2: #15163A; --pm-3: #322A59;
+    --pm-glass: rgba(255, 255, 255, .12); --pm-glass-2: rgba(255, 255, 255, .11);
+    --d-am: #F2A27C; --d-noon: #7DBDF0; --d-pm: #ABA6F6;
+    --remote: rgba(62, 62, 68, .86);
+    --warn: #E8B27A;
+    --shadow: 0 0 0 1px #2B2B30;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --stage: #050506; --bg: #0C0C0E; --card: #1C1C1F;
+  --ink: #F1F1F4; --ink-2: #A9A9B4; --ink-3: #8E8E99; --line: #2B2B30; --mute: rgba(241, 241, 244, .16);
+  --am: #F2A27C; --am-soft: #38241C; --on-am: #1D0F08;
+  --noon: #7DBDF0; --noon-soft: #162B3C; --on-noon: #06182A;
+  --pm: #ABA6F6; --pm-soft: #242346; --on-pm: #100F2B;
+  --am-0: #24284A; --am-1: #24284A; --am-2: #694557; --am-3: #B4694D;
+  --am-ink: #FFFFFF; --am-glass: rgba(18, 14, 22, .44); --am-glass-2: rgba(255, 255, 255, .16); --am-btn: #FFFFFF; --am-btn-ink: #3A211A;
+  --am-hair: rgba(255, 255, 255, .2); --am-hair-2: rgba(255, 255, 255, .36);
+  --noon-0: #143A5F; --noon-1: #143A5F; --noon-2: #27608F; --noon-3: #4881AE;
+  --noon-ink: #FFFFFF; --noon-glass: rgba(8, 20, 34, .44); --noon-glass-2: rgba(255, 255, 255, .17); --noon-btn: #FFFFFF; --noon-btn-ink: #0E2B44;
+  --noon-hair: rgba(255, 255, 255, .2); --noon-hair-2: rgba(255, 255, 255, .36);
+  --pm-0: #08091C; --pm-1: #08091C; --pm-2: #15163A; --pm-3: #322A59;
+  --pm-glass: rgba(255, 255, 255, .12); --pm-glass-2: rgba(255, 255, 255, .11);
+  --d-am: #F2A27C; --d-noon: #7DBDF0; --d-pm: #ABA6F6;
+  --remote: rgba(62, 62, 68, .86);
+  --warn: #E8B27A;
+  --shadow: 0 0 0 1px #2B2B30;
+  color-scheme: dark;
+}
+/* 지금 시간대의 색. 하늘 위 요소는 이 이름들만 쓴다. */
+:root, :root[data-time="am"] {
+  --sky-0: var(--am-0); --wp-ink: var(--am-ink); --glass: var(--am-glass); --glass-2: var(--am-glass-2);
+  --wp-btn: var(--am-btn); --wp-btn-ink: var(--am-btn-ink); --hair: var(--am-hair); --hair-2: var(--am-hair-2);
+  --now: var(--am); --now-soft: var(--am-soft); --on-now: var(--on-am);
+  --dot-am: var(--d-am); --dot-noon: var(--d-noon); --dot-pm: var(--d-pm);
+}
+:root[data-time="noon"] {
+  --sky-0: var(--noon-0); --wp-ink: var(--noon-ink); --glass: var(--noon-glass); --glass-2: var(--noon-glass-2);
+  --wp-btn: var(--noon-btn); --wp-btn-ink: var(--noon-btn-ink); --hair: var(--noon-hair); --hair-2: var(--noon-hair-2);
+  --now: var(--noon); --now-soft: var(--noon-soft); --on-now: var(--on-noon);
+}
+:root[data-time="pm"] {
+  --sky-0: var(--pm-0); --wp-ink: var(--pm-ink); --glass: var(--pm-glass); --glass-2: var(--pm-glass-2);
+  --wp-btn: var(--pm-btn); --wp-btn-ink: var(--pm-btn-ink); --hair: var(--pm-hair); --hair-2: var(--pm-hair-2);
+  --now: var(--pm); --now-soft: var(--pm-soft); --on-now: var(--on-pm);
+  --dot-am: var(--n-am); --dot-noon: var(--n-noon); --dot-pm: var(--n-pm);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { height: 100%; box-sizing: border-box; background-color: var(--sky-0); }
+body {
+  height: 100%; margin: 0; overflow: hidden; background-color: var(--sky-0); color: var(--wp-ink);
+  font-family: var(--sans); font-size: 16px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
+  word-break: keep-all; overflow-wrap: anywhere;
+  overscroll-behavior: none; touch-action: manipulation;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+button[disabled] { cursor: default; }
+textarea { font: inherit; color: inherit; }
+h1, h2, h3, p, ul, blockquote { margin: 0; padding: 0; }
+ul { list-style: none; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+/* 따옴표 뒤의 조사가 다음 줄로 혼자 떨어지지 않게 묶는다. */
+.nb { white-space: nowrap; }
+.ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── 화면과 하늘 ── */
+.stage { height: 100%; display: flex; justify-content: center; }
+.screen { position: relative; flex: 0 1 480px; min-width: 0; height: 100%; overflow: hidden; isolation: isolate; color: var(--wp-ink); }
+/* 휴대폰에서는 하늘이 상태 막대 뒤와 홈 막대 뒤까지 화면 전체를 덮는다. */
+.wall { position: fixed; inset: 0; z-index: 0; }
+.wp { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; }
+.wp-am { background: linear-gradient(180deg, var(--am-0) 0, var(--am-1) 140px, var(--am-2) 56%, var(--am-3) 100%); }
+.wp-noon { background: linear-gradient(180deg, var(--noon-0) 0, var(--noon-1) 140px, var(--noon-2) 52%, var(--noon-3) 100%); }
+.wp-pm { background: linear-gradient(180deg, var(--pm-0) 0, var(--pm-1) 140px, var(--pm-2) 55%, var(--pm-3) 100%); }
+:root:not([data-time]) .wp-am, :root[data-time="am"] .wp-am, :root[data-time="noon"] .wp-noon, :root[data-time="pm"] .wp-pm { opacity: 1; }
+.app { position: absolute; inset: 0; z-index: 1; }
+@media (min-width: 700px) and (min-height: 620px) {
+  html, body { background-color: var(--stage); }
+  .stage {
+    align-items: center; padding-block: 24px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .screen { flex-basis: 410px; max-height: 860px; border-radius: 36px; box-shadow: var(--lift); }
+  .wall { position: absolute; }
+}
+
+/* ── 하늘 위에서 함께 쓰는 것 ── */
+.eyebrow { font-size: 13px; line-height: 1.4; font-weight: 600; opacity: .84; }
+h1 { margin-top: 1px; font-size: 28px; line-height: 1.25; font-weight: 700; letter-spacing: -.03em; }
+.pill {
+  flex: none; min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--glass-2);
+  display: inline-flex; align-items: center; gap: 2px; font-size: 14px; font-weight: 700; letter-spacing: -.01em;
+  transition: transform .15s, opacity .15s;
+}
+.pill:active { transform: scale(.96); opacity: .8; }
+.pill .ic { width: 18px; height: 18px; stroke-width: 2.2; margin-right: -4px; }
+.icon-btn { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; transition: background .15s, transform .15s; }
+.icon-btn:active { background: var(--mute); transform: scale(.94); }
+.icon-btn .ic { width: 24px; height: 24px; }
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+
+/* ── 첫 화면: 두 앱으로 가는 길 ── */
+.home { display: flex; flex-direction: column; gap: 10px; padding: 16px var(--gr) 28px var(--gl); overflow-y: auto; }
+.home .top { padding-bottom: 8px; }
+.app-card { display: flex; align-items: center; gap: 14px; padding: 16px 14px 16px 16px; border-radius: 24px; background: var(--glass); color: inherit; text-decoration: none; transition: transform .15s; }
+.app-card:active { transform: scale(.98); }
+.app-card img { flex: none; width: 60px; height: 60px; border-radius: 14px; }
+.ac-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ac-tx b { font-size: 19px; line-height: 1.35; font-weight: 700; letter-spacing: -.025em; }
+.ac-tx span { font-size: 14px; line-height: 1.5; opacity: .86; text-wrap: pretty; }
+.app-card .ic { opacity: .7; }
+.home-note { margin-top: 6px; padding: 0 4px; font-size: 13px; line-height: 1.65; opacity: .86; text-wrap: pretty; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="screen">
+    <div class="wall" aria-hidden="true"><i class="wp wp-am"></i><i class="wp wp-noon"></i><i class="wp wp-pm"></i></div>
+    <main class="app home">
+      <header class="top">
+        <p class="eyebrow">말씀 앱</p>
+        <h1>어느 앱을 열까요?</h1>
+      </header>
+      <a class="app-card" href="hanjeol/">
+        <img src="hanjeol/icons/icon-192.png" alt="" width="60" height="60">
+        <span class="ac-tx"><b>한절</b><span>하루에 말씀 한 절, 세 가지 관점, 그리고 내 한 줄.</span></span>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5l5.5 5.5-5.5 5.5"/></svg>
+      </a>
+      <a class="app-card" href="haru/">
+        <img src="haru/icons/icon-192.png" alt="" width="60" height="60">
+        <span class="ac-tx"><b>하루 세 번</b><span>같은 말씀을 아침, 점심, 저녁에 한 번씩.</span></span>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5l5.5 5.5-5.5 5.5"/></svg>
+      </a>
+      <p class="home-note">앱을 연 다음 Safari의 공유 버튼에서 <span class="nb">‘홈 화면에 추가’를</span> 누르면 아이폰 홈 화면에 앱으로 놓여요. 두 앱은 따로따로 추가합니다.</p>
+    </main>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,112 @@
+/* ── 하루 세 번: 하늘 위에서 한 화면을 아래로 읽는다. 위에는 오늘의 세 번(탭), 가운데는 고른 말씀, 아래는 최근 7일. ── */
+.scroll {
+  position: absolute; inset: 0; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: none;
+  padding: 16px var(--gr) 44px var(--gl);
+  /* 위아래 끝에서 내용이 하늘 속으로 흐려지며 사라진다. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 22px), transparent 100%);
+}
+.scroll::-webkit-scrollbar { display: none; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; -webkit-user-select: none; user-select: none; }
+.top-tx { min-width: 0; }
+.top-ref { margin-top: 2px; font-size: 13.5px; opacity: .84; }
+.ring { flex: none; position: relative; width: 64px; height: 64px; border-radius: 50%; background: var(--glass-2); display: grid; place-items: center; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rg { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 44.5 125.2; opacity: .26; transition: opacity .4s, stroke .4s; }
+.rg.is-on { opacity: 1; }
+.rg.is-on[data-m="am"] { stroke: var(--dot-am); }
+.rg.is-on[data-m="noon"] { stroke: var(--dot-noon); }
+.rg.is-on[data-m="pm"] { stroke: var(--dot-pm); }
+/*PWA*/
+.install { margin-bottom: 10px; }
+/*/PWA*/
+.all-done { margin-bottom: 10px; padding: 14px 16px; border-radius: 18px; background: var(--glass-2); font-size: 15px; line-height: 1.55; font-weight: 600; text-wrap: pretty; }
+
+/* 오늘의 세 번 */
+.tabs { display: flex; gap: 8px; }
+.tab {
+  flex: 1; min-width: 0; min-height: 66px; padding: 10px 12px; border-radius: 18px; background: var(--glass-2); text-align: left;
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  transition: background .2s, box-shadow .2s, opacity .2s, transform .15s;
+}
+.tab:active { transform: scale(.97); }
+.tab[aria-selected="true"] { background: var(--glass); box-shadow: inset 0 0 0 1.5px var(--wp-ink); }
+.tab[disabled] { opacity: .56; }
+.tab[disabled]:active { transform: none; }
+.tab-top { display: flex; align-items: center; gap: 5px; font-size: 15px; line-height: 1.3; font-weight: 700; letter-spacing: -.015em; }
+.tab-top .ic { width: 16px; height: 16px; stroke-width: 2.1; }
+.tab-sub { font-size: 12px; line-height: 1.4; font-weight: 500; opacity: .86; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+
+/* 고른 말씀 */
+.moment { margin-top: 10px; padding: 18px 18px 20px; border-radius: 24px; background: var(--glass); }
+.moment.is-in > *, .moment .is-new { animation: bodyIn .3s ease both; }
+@keyframes bodyIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.mo-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 26px; -webkit-user-select: none; user-select: none; }
+.mo-name { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; letter-spacing: -.01em; }
+.mo-name .ic { width: 18px; height: 18px; stroke-width: 2; }
+.mo-state { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; opacity: .86; text-align: right; }
+.mo-state .ic { width: 16px; height: 16px; stroke-width: 2.4; }
+.mo-badge { flex: none; padding: 4px 11px; border-radius: 13px; background: var(--wp-btn); color: var(--wp-btn-ink); font-size: 12.5px; font-weight: 700; }
+.mo-verse { margin-top: 12px; padding: 14px 16px; border-radius: 16px; background: var(--glass-2); font-family: var(--serif); font-size: 17.5px; line-height: 1.85; text-wrap: pretty; }
+.mo-verse p + p { margin-top: 2px; }
+.mo-verse.is-one { font-size: 19px; line-height: 1.7; font-weight: 500; }
+.mo-verse cite { display: block; margin-top: 6px; font-family: var(--sans); font-style: normal; font-size: 12.5px; line-height: 1.4; font-weight: 700; opacity: .76; }
+.vn { font-family: var(--sans); font-size: 11px; font-weight: 700; opacity: .72; vertical-align: .5em; margin-right: 5px; line-height: 0; font-variant-numeric: tabular-nums; }
+.mo-label { margin-top: 16px; font-size: 12.5px; font-weight: 700; opacity: .76; }
+.mo-think { margin-top: 4px; font-size: 16px; line-height: 1.72; text-wrap: pretty; }
+.mo-q { margin-top: 18px; font-size: 17px; line-height: 1.45; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+.mo-opts { margin-top: 10px; display: flex; gap: 8px; }
+.opt { flex: 1; min-width: 0; min-height: 46px; padding: 0 6px; border-radius: 14px; background: var(--glass-2); font-size: 15px; font-weight: 600; transition: background .2s, color .2s, transform .15s; }
+.opt:active { transform: scale(.96); }
+.opt[aria-pressed="true"] { background: var(--wp-btn); color: var(--wp-btn-ink); }
+.mo-reply { margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: var(--glass-2); font-size: 15.5px; line-height: 1.65; text-wrap: pretty; }
+.mo-note {
+  display: block; width: 100%; min-height: 76px; margin-top: 10px; padding: 12px 14px; border: 0; outline: 0; resize: none;
+  border-radius: 14px; background: var(--glass-2); box-shadow: inset 0 0 0 1px var(--hair);
+  font-family: var(--serif); font-size: 16.5px; line-height: 1.65; -webkit-appearance: none; appearance: none; transition: box-shadow .15s;
+}
+.mo-note:focus { box-shadow: inset 0 0 0 1.5px var(--wp-ink); }
+.mo-note::placeholder { font-family: var(--sans); font-size: 15.5px; color: var(--wp-ink); opacity: .62; }
+.mo-line { margin-top: 14px; font-family: var(--serif); font-size: 17px; line-height: 1.65; font-weight: 500; text-wrap: pretty; }
+.mo-line span { display: block; margin-bottom: 2px; font-family: var(--sans); font-size: 12.5px; font-weight: 700; opacity: .76; }
+.mo-cta { margin-top: 16px; width: 100%; min-height: 52px; border-radius: 16px; background: var(--wp-btn); color: var(--wp-btn-ink); font-size: 16px; font-weight: 700; transition: transform .15s, opacity .15s; }
+.mo-cta:active { transform: scale(.98); opacity: .9; }
+.mo-warn { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--card); color: var(--warn); font-size: 13px; line-height: 1.6; }
+/* 마친 뒤: 맺는 말과 다음 말씀 */
+.mo-end { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--hair); }
+.mo-result { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; }
+.mo-result .ic { width: 17px; height: 17px; stroke-width: 2.4; }
+.mo-close { margin-top: 6px; font-size: 16.5px; line-height: 1.5; font-weight: 700; letter-spacing: -.015em; text-wrap: pretty; }
+.mo-foot { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.mo-next { font-size: 13.5px; line-height: 1.5; opacity: .86; }
+.mo-foot .pill { background: var(--wp-btn); color: var(--wp-btn-ink); padding: 0 12px 0 16px; }
+.mo-foot .pill.is-quiet { background: var(--glass-2); color: inherit; padding: 0 16px; }
+
+/* 최근 7일 */
+.week, .lines { margin-top: 10px; padding: 18px 16px 16px; border-radius: 24px; background: var(--glass); }
+.week-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.week h2, .lines h2 { font-size: 17px; line-height: 1.35; font-weight: 700; letter-spacing: -.02em; }
+.week-head p { font-size: 13px; opacity: .84; font-variant-numeric: tabular-nums; }
+.week-grid { margin-top: 12px; display: grid; grid-template-columns: 26px repeat(7, minmax(0, 1fr)); row-gap: 10px; align-items: center; justify-items: center; -webkit-user-select: none; user-select: none; }
+.wk-day { font-size: 12px; font-weight: 500; opacity: .76; }
+.wk-day.is-today { font-weight: 700; opacity: 1; }
+.wk-lab { justify-self: start; display: grid; place-items: center; opacity: .76; }
+.wk-lab .ic { width: 17px; height: 17px; }
+.wk-dot { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--hair-2); transition: background .3s, box-shadow .3s; }
+.wk-dot.is-on { box-shadow: none; }
+.wk-dot.am.is-on { background: var(--dot-am); }
+.wk-dot.noon.is-on { background: var(--dot-noon); }
+.wk-dot.pm.is-on { background: var(--dot-pm); }
+
+/* 남긴 한 줄 */
+.lines { padding-bottom: 6px; }
+.lines ul { margin-top: 6px; }
+.lines li { padding: 12px 0; }
+.lines li + li { border-top: 1px solid var(--hair); }
+.ln-text { font-family: var(--serif); font-size: 16.5px; line-height: 1.62; font-weight: 500; text-wrap: pretty; }
+.ln-meta { margin-top: 2px; font-size: 12.5px; opacity: .8; font-variant-numeric: tabular-nums; }
+.foot-note { margin-top: 14px; padding: 0 4px; font-size: 12.5px; line-height: 1.6; opacity: .84; text-wrap: pretty; }
+/*ART*/
+.scroll { padding-bottom: 96px; }
+.remote { position: absolute; left: 50%; bottom: 14px; z-index: 5; transform: translateX(-50%); }
+/*/ART*/

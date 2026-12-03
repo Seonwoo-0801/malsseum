@@ -1,0 +1,11 @@
+/* ── 첫 화면: 두 앱으로 가는 길 ── */
+.home { display: flex; flex-direction: column; gap: 10px; padding: 16px var(--gr) 28px var(--gl); overflow-y: auto; }
+.home .top { padding-bottom: 8px; }
+.app-card { display: flex; align-items: center; gap: 14px; padding: 16px 14px 16px 16px; border-radius: 24px; background: var(--glass); color: inherit; text-decoration: none; transition: transform .15s; }
+.app-card:active { transform: scale(.98); }
+.app-card img { flex: none; width: 60px; height: 60px; border-radius: 14px; }
+.ac-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ac-tx b { font-size: 19px; line-height: 1.35; font-weight: 700; letter-spacing: -.025em; }
+.ac-tx span { font-size: 14px; line-height: 1.5; opacity: .86; text-wrap: pretty; }
+.app-card .ic { opacity: .7; }
+.home-note { margin-top: 6px; padding: 0 4px; font-size: 13px; line-height: 1.65; opacity: .86; text-wrap: pretty; }

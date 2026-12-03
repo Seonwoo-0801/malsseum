@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "하루 세 번",
+  "short_name": "하루 세 번",
+  "description": "같은 말씀을 하루 세 번. 아침에는 읽고, 점심에는 멈추고, 저녁에는 돌아봅니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#5AA6E0",
+  "theme_color": "#5492CC",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
